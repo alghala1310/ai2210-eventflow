@@ -33,6 +33,43 @@ The template's validation score averages all labeled event rows in held-out hist
 
 The supplied `template.ipynb` targets Python 3.13 in its metadata. This project uses the previously verified Python 3.12.2 environment recorded in `.python-version` and `uv.lock`.
 
+## Shared data for all three members
+
+Run the data checks from the repository root after downloading the two history CSVs into local `data/`.
+
+```sh
+uv run --locked python eventflow_data.py
+```
+
+The loader checks both files against the SHA-256 fingerprints from the measured baseline, orders events by sequence and event index, validates timestamps and duplicate indices, and uses the exact saved split. Expected counts are 5,200 training histories with 956,622 labeled examples, 1,300 validation histories with 240,841 examples, and 900 test histories. It leaves the test-label file unopened.
+
+Use the same loader in the classical, GRU, and temporal CNN code.
+
+```python
+from eventflow_data import EventWindows, load_eventflow
+
+prepared = load_eventflow()
+train_rows = prepared.examples("train")
+validation_rows = prepared.examples("validation")
+feature_cols = prepared.categorical_features + prepared.numeric_features
+
+train_windows = EventWindows(prepared.train_histories, prepared.class_names, context_length=32)
+validation_windows = EventWindows(prepared.validation_histories, prepared.class_names, context_length=32)
+tokens, target_id, length = train_windows[0]
+```
+
+- Classical models use `feature_cols` and the string `target`. The extra `target_id` column is also an answer and must stay outside model inputs.
+- Temporal windows return `(tokens, target_id, length)`. Each includes at most the latest 32 observed events, ending at the current event, and predicts the event immediately after it. Windows remain within one history. Every labeled baseline row has a corresponding window in the same order.
+- Input event token IDs are 1 through 14. Zero is reserved for padding. Output class IDs are 0 through 13 in `prepared.class_names` order. Input token IDs and output class IDs differ by one.
+- Windows are padded on the right. The last real event is at `length - 1`. A GRU should use packed sequences or gather its output at that position. A CNN should use causal convolutions and take its prediction at that position. Mask padding appropriately.
+- Windows are built on demand, so the helper avoids materializing every context window in memory. It uses NumPy and pandas and introduces no deep-learning dependency. PyTorch can wrap this sequence with a DataLoader after the team adds its training environment.
+- The returned history frames preserve observed numeric and categorical columns for later feature engineering. Initial temporal windows contain event identities only. This is a proposed starting representation for the two deep models and supports generation without future sensor readings.
+- Keep validation histories independent. Train imputers, scalers, vocabularies for other categorical features, and model weights using fitting histories only.
+- Keep class-probability columns in `prepared.class_names` order, and evaluate the same validation examples. Document any sampling or alternative prefix-based evaluation separately.
+- The loader returns raw observed test histories for eventual final prediction. Target creation accepts the training and validation splits only.
+
+The shared loader is a separate reviewable change from the historical-feature experiment. Merge the shared-data pull request first, then build the event-count experiment from the updated main branch. Each member should run the check above and explain the split, target construction, and token conventions before using the helper.
+
 ## Confirmed course checklist
 
 Source materials are the course `AI2210 - Project.pdf` and `template.ipynb`.
