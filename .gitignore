@@ -1,0 +1,5 @@
+.venv/
+.uv-cache/
+.ipynb_checkpoints/
+data/
+eventflow_*.csv
