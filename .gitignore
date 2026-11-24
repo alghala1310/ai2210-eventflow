@@ -1,5 +1,6 @@
 .venv/
 .uv-cache/
 .ipynb_checkpoints/
+__pycache__/
 data/
 eventflow_*.csv
