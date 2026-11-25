@@ -68,7 +68,39 @@ tokens, target_id, length = train_windows[0]
 - Keep class-probability columns in `prepared.class_names` order, and evaluate the same validation examples. Document any sampling or alternative prefix-based evaluation separately.
 - The loader returns raw observed test histories for eventual final prediction. Target creation accepts the training and validation splits only.
 
-The shared loader is a separate reviewable change from the historical-feature experiment. Merge the shared-data pull request first, then build the event-count experiment from the updated main branch. Each member should run the check above and explain the split, target construction, and token conventions before using the helper.
+The shared loader was introduced separately from the historical-feature experiment. Each member should run the check above and explain the split, target construction, and token conventions before using the helper.
+
+## Historical-feature experiment
+
+Reproduce the two-run comparison from the repository root.
+
+```sh
+uv run --locked python eventflow_count_experiment.py
+```
+
+For each row, add 14 numerical features counting occurrences of each event type in the latest ten observed events of that history, including the current event. If fewer than ten events have been observed, use the available events. Counts reset at every sequence boundary. The target remains the next event.
+
+The script recomputes the current-row baseline and fits a second model with the count features added. Both runs use the same 956,622 training rows from 5,200 histories and 240,841 validation rows from 1,300 histories, with the shared class order. Logistic regression uses C=1, solver=lbfgs, and max_iter=400. Both runs use most-frequent categorical imputation, one-hot encoding, median numerical imputation, and standardization fitted on training rows only. The count features pass through that same numerical preprocessing. The only experimental change is the additional feature group.
+
+| Model | Validation log loss | Solver iterations |
+| --- | --- | --- |
+| Current-row logistic regression | 1.7907218431 | 86 |
+| Current row plus latest-10 event counts | 1.6726053341 | 88 |
+
+Both runs converged without convergence warnings. The recomputed baseline exactly matched the original stored score. Counts reduced log loss by 0.1181165090, a relative reduction of 6.5960% on this validation split. This is a feature-group ablation with one fixed window length. It has not established the best history length or performance on unseen test labels.
+
+Measured scores, settings, data fingerprints, split-record fingerprint, package versions, runtime, and solver status are saved in `results/recent_10_counts_result.json`. A compact table is saved in `results/recent_10_counts_comparison.csv`. The script leaves test labels unopened and never fits on validation histories.
+
+For the oral exam, explain the following points.
+
+1. The hypothesis was that recent event composition provides predictive context beyond the current row.
+2. The count of TEMP_WARNING, for example, tells the model how often that warning appeared in the recent observed history.
+3. The current event is available at prediction time, so including it in the ten-event window is valid. The following target event is excluded.
+4. Each history has its own rolling window. Counts use event identities only, and the class vocabulary comes from training histories.
+5. The controlled comparison holds data, validation examples, model settings, and preprocessing rules fixed while adding this one feature group.
+6. The measured result supports using recent history on this split. Counts discard exact ordering and timing, and early-history counts also reflect the number of available events. Sequence models may use information that these counts discard.
+
+The reusable `recent_event_counts` function preserves input row alignment and uses event-index ordering within a history. Its checks were exercised against an independent small-data reference, including shuffled rows, early histories, sequence boundaries, future-event changes, and target-column changes. The full-data run also verifies that count totals equal the number of available events capped at ten.
 
 ## Confirmed course checklist
 
