@@ -4,3 +4,5 @@
 __pycache__/
 data/
 eventflow_*.csv
+.DS_Store
+results/cnn_reproduction/

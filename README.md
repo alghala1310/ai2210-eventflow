@@ -135,3 +135,111 @@ These architecture and ownership choices are a starting proposal for a three-per
 8. Assemble the report and presentation together and verify reproduction from a fresh environment.
 
 Keep raw CSVs in the ignored local `data/` directory. Publish project-specific files to the shared repository through reviewed pull requests. This workspace also contains unrelated lab work, so select the EventFlow files explicitly when preparing a commit.
+
+## Member 3: causal CNN and generation diagnostics
+
+The executed `EventFlow_CNN.ipynb` contains the architecture, sanity checks, four
+experiments, learning curves and validation error analysis. Accepted measurements
+are in `results/cnn_result.json`; the original two-epoch record is also preserved
+in `results/cnn_initial_result.json`.
+
+| CNN experiment | Channels | Context | Epochs | Validation Log Loss |
+| --- | ---: | ---: | ---: | ---: |
+| Archived initial run | 32 | 32 | 2 | 1.5900915836 |
+| Longer training | 32 | 32 | 6 | 1.5547790976 |
+| Wider CNN (selected, epoch 6) | 64 | 32 | 6 | 1.5464488881 |
+| Matched context ablation | 64 | 1 | 6 | 1.8399156973 |
+
+All use the shared history split and all 240,841 validation examples. The selected
+weights are `results/cnn_wider_cnn_best.pt`. Initial model weights were not saved;
+the notebook includes an explicit two-epoch reproduction recipe using the archived
+configuration and fresh weights/optimizer. New training and re-evaluation outputs
+go under `results/cnn_reproduction/`, preserving accepted records and checkpoints.
+Seeds fix initialization/sampling but do not guarantee identical floating-point
+results across devices or PyTorch versions.
+
+### Environment and reproduction
+
+Use Python 3.12.2 and the existing project environment:
+
+```sh
+uv run --no-sync jupyter lab
+```
+
+PyTorch 2.15.0 is installed locally but is **not yet in the shared lockfile**.
+`--no-sync` preserves that installation; it does not install missing dependencies.
+Until the team updates the dependency files together, a new environment needs the
+recorded PyTorch version installed explicitly (after `uv sync --locked`):
+
+```sh
+uv pip install --python .venv/bin/python 'torch==2.15.0'
+uv run --no-sync python -c 'import torch, scipy; print(torch.__version__, scipy.__version__)'
+```
+
+Do not run a subsequent ordinary `uv sync` expecting unlisted PyTorch to survive.
+After team coordination, the proposed direct additions to `pyproject.toml` are
+`numpy==2.5.4`, `scipy==1.18.1`, and `torch==2.15.0`; retain the existing
+`jupyterlab==4.2.5`, `pandas==2.3.3`, and `scikit-learn==1.7.2`. NumPy and SciPy
+already have these versions in `uv.lock` but should be explicit because our code
+imports them. PyTorch supports both deep models; SciPy supplies the generation JSD.
+IPython display and notebook execution tools are already supplied by the Jupyter
+stack. The proposed dependency update must be resolved, locked and tested by the
+team; it has not been applied in this contribution. No plotting package is needed.
+
+In `EventFlow_CNN.ipynb`:
+
+- **Evaluate the selected checkpoint without training:** run the Imports, Shared
+  examples, and CausalCNN-definition cells, then Stage 3. Skip the smoke-test and
+  training cells. This checks checkpoint integrity, reloads the selected weights
+  in evaluation mode, and recomputes all validation predictions with gradients
+  disabled. Loss agreement uses absolute tolerance `1e-5`. A new error-analysis
+  record goes under `results/cnn_reproduction/`.
+- **Reproduce the initial run only:** follow the final “Reproduce the archived
+  initial two-epoch experiment” section, using `initial["configuration"]` and
+  `run_experiment("initial_reproduction", ...)`. Compare final-epoch losses. The
+  archived record is never overwritten.
+- **Reproduce Stage 2:** run the notebook in order. The three six-epoch runs,
+  selected checkpoint, comparison table and SVG go to `results/cnn_reproduction/`.
+  Stage 3 deliberately evaluates the accepted checkpoint in `results/`.
+- **Future final prediction:** the final helper builds one window ending at the
+  last observed event per history and returns a DataFrame of 14 probability
+  columns in the saved class order, indexed by sequence ID. It supports the 900
+  test histories; its test-prediction call is commented out. No labels are loaded,
+  predictions are not scored, and final evaluation remains a separate team step.
+
+`results/cnn_data_contract.json` fixes the original CSV fingerprints, history split,
+counts and class order. Checkpoint hashes remain strict. Shared source-file hashes
+are provenance warnings rather than fatal checks, so formatting or compatible
+shared-code updates do not block evaluation; data/split changes still do.
+
+### Saved-sequence generation diagnostics
+
+```sh
+uv run --no-sync python generation_diagnostics.py
+```
+
+This uses Maha's saved GRU samples in `results/gru_result.json`, verifies them
+against shared validation histories, and writes `results/generation_result.json`
+and `results/generation_report.txt`. It never trains a model or generates new
+sequences. The report includes marginal/bigram/trigram **Jensen–Shannon divergence**
+(base 2; squared SciPy distance), distinct-n ratios, duplicate rates, matched-size
+comparisons and illustrative continuations. N-grams never cross continuation
+boundaries. The 1,000 seeded matched draws select existing samples only; their
+percentile ranges are not confidence intervals. There are only 20 prefixes and
+10 future steps, and low duplication does not establish absence of memorization.
+
+### Comparison and disclosure cautions
+
+The current baseline scores 1.7907218431, the recent-10-count model 1.6726053341,
+and Maha's selected GRU 1.5549330328. The selected CNN's 1.5464488881 is lower on the
+same validation rows, but the CNN has six training epochs versus two for the GRU,
+and the classical models use additional sensor/categorical features. Do not
+attribute these differences solely to architecture or present them as test results.
+
+OpenAI Codex assisted Member 3's code, checks, execution, explanations and cleanup.
+All experiment scores are measured; no pretrained weights or external training
+data were used. Verify the LMS AI-use rules, required disclosure wording/location,
+and any prompt-log requirements before submission. Each member must understand
+and defend their contribution. Keep datasets, environments, caches, `.DS_Store`
+and local reproduction outputs out of the commit; include the accepted small
+checkpoint files, records and executed notebook.

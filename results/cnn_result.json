@@ -1,0 +1,1296 @@
+{
+  "schema_version": 2,
+  "model": "causal_temporal_cnn_study",
+  "experiments": {
+    "initial": {
+      "model": "initial_causal_temporal_cnn",
+      "configuration": {
+        "context_length": 32,
+        "embedding_dim": 16,
+        "channels": 32,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 2,
+        "seed": 2210,
+        "num_workers": 0,
+        "optimizer": "Adam",
+        "loss": "cross_entropy",
+        "input": "event_identity_only"
+      },
+      "random_state": 2210,
+      "class_names": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ],
+      "padding_token_id": 0,
+      "receptive_field": 63,
+      "parameter_count": 14686,
+      "training_rows": 956622,
+      "validation_rows": 240841,
+      "training_histories": 5200,
+      "validation_histories": 1300,
+      "validation_unit": "all labeled rows of held-out histories",
+      "validation_log_loss": 1.5900915835537364,
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_loss": 1.6717229801812885,
+          "validation_log_loss": 1.616377477327917,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 25.9225572499563,
+          "validation_seconds": 2.150792000000365
+        },
+        {
+          "epoch": 2,
+          "training_loss": 1.5989525393425572,
+          "validation_log_loss": 1.5900915835537364,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 27.115101833012886,
+          "validation_seconds": 2.1322466250276193
+        }
+      ],
+      "device": "mps",
+      "device_probes": {
+        "cpu": {
+          "initial_loss": 2.680983066558838,
+          "final_loss": 2.1901750564575195,
+          "timed_steps": 20,
+          "seconds": 1.479554499965161,
+          "sanity": {
+            "causality": "passed",
+            "padding_and_last_valid": "passed",
+            "output_shape": [
+              3,
+              14
+            ]
+          }
+        },
+        "mps": {
+          "initial_loss": 2.680982828140259,
+          "final_loss": 2.1901750564575195,
+          "timed_steps": 20,
+          "seconds": 0.09744912502355874,
+          "sanity": {
+            "causality": "passed",
+            "padding_and_last_valid": "passed",
+            "output_shape": [
+              3,
+              14
+            ]
+          }
+        }
+      },
+      "fallback_reason": null,
+      "sanity_checks": {
+        "cpu": {
+          "causality": "passed",
+          "padding_and_last_valid": "passed",
+          "output_shape": [
+            3,
+            14
+          ]
+        },
+        "trained_model": {
+          "causality": "passed",
+          "padding_and_last_valid": "passed",
+          "output_shape": [
+            3,
+            14
+          ]
+        }
+      },
+      "training_seconds": 53.037659082969185,
+      "experiment_seconds": 57.32176904199878,
+      "started_at_utc": "2026-11-27T06:21:28.348228+00:00",
+      "final_test_enabled": false,
+      "test_labels_accessed": false,
+      "split_source": "results/baseline_result.json",
+      "source_sha256": {
+        "eventflow_data.py": "13cbb8c312d193514d1271898bb608380a057301718592b7b69a120042f2bb16",
+        "results/baseline_result.json": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+        "results/shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32"
+      },
+      "data_sha256": {
+        "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+        "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+      },
+      "versions": {
+        "python": "3.12.2",
+        "torch": "2.15.0",
+        "numpy": "2.5.4",
+        "pandas": "2.3.3",
+        "scikit_learn": "1.7.2"
+      },
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "cpu_threads": 4,
+      "ai_assistance": "OpenAI Codex assisted implementation, checks, execution and explanations; member must verify LMS disclosure requirements."
+    },
+    "longer_training": {
+      "model": "causal_temporal_cnn",
+      "configuration": {
+        "context_length": 32,
+        "embedding_dim": 16,
+        "channels": 32,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 6,
+        "seed": 2210,
+        "num_workers": 0,
+        "optimizer": "Adam",
+        "loss": "cross_entropy",
+        "input": "event_identity_only"
+      },
+      "class_names": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ],
+      "padding_token_id": 0,
+      "parameter_count": 14686,
+      "receptive_field": 63,
+      "effective_context": 32,
+      "training_rows": 956622,
+      "validation_rows": 240841,
+      "training_histories": 5200,
+      "validation_histories": 1300,
+      "validation_unit": "all labeled rows of held-out histories",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_loss": 1.6703341602400579,
+          "validation_log_loss": 1.6154817745054768,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.33088033401873,
+          "validation_seconds": 2.1902141660102643
+        },
+        {
+          "epoch": 2,
+          "training_loss": 1.5989542471491984,
+          "validation_log_loss": 1.5899703475888018,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.437946083024144,
+          "validation_seconds": 2.1898812919971533
+        },
+        {
+          "epoch": 3,
+          "training_loss": 1.579010647454362,
+          "validation_log_loss": 1.5775460992121224,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.319193749979604,
+          "validation_seconds": 2.1420773749705404
+        },
+        {
+          "epoch": 4,
+          "training_loss": 1.5678417902767343,
+          "validation_log_loss": 1.5690637476683431,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.924899625009857,
+          "validation_seconds": 2.2305979160009883
+        },
+        {
+          "epoch": 5,
+          "training_loss": 1.5606421871298213,
+          "validation_log_loss": 1.561315006199725,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.530455916014034,
+          "validation_seconds": 2.1785920839756727
+        },
+        {
+          "epoch": 6,
+          "training_loss": 1.5554730550918696,
+          "validation_log_loss": 1.5547790976441476,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 26.65725691698026,
+          "validation_seconds": 2.1473624159698375
+        }
+      ],
+      "validation_log_loss": 1.5547790976441476,
+      "final_validation_log_loss": 1.5547790976441476,
+      "selected_checkpoint": {
+        "path": "results/cnn_longer_training_best.pt",
+        "epoch": 6,
+        "validation_log_loss": 1.5547790976441476,
+        "verified_validation_log_loss": 1.5547790976441476,
+        "sha256": "8dfe1f98a11ba4d8518d1f4a507b713544a41230264e1616bcf9ed39b6b5f846"
+      },
+      "training_seconds": 159.20063262502663,
+      "experiment_seconds": 172.30360516696237,
+      "timing_note": "Experiment includes training, per-epoch validation and checkpoint writes; excludes setup and checkpoint verification.",
+      "started_at_utc": "2026-11-27T06:30:17.422236+00:00",
+      "device": "mps",
+      "sanity_checks": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ],
+        "trained_model": {
+          "causality": "passed",
+          "padding_and_last_valid": "passed",
+          "output_shape": [
+            3,
+            14
+          ]
+        }
+      },
+      "final_test_enabled": false,
+      "test_labels_accessed": false
+    },
+    "wider_cnn": {
+      "model": "causal_temporal_cnn",
+      "configuration": {
+        "context_length": 32,
+        "embedding_dim": 16,
+        "channels": 64,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 6,
+        "seed": 2210,
+        "num_workers": 0,
+        "optimizer": "Adam",
+        "loss": "cross_entropy",
+        "input": "event_identity_only"
+      },
+      "class_names": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ],
+      "padding_token_id": 0,
+      "parameter_count": 53694,
+      "receptive_field": 63,
+      "effective_context": 32,
+      "training_rows": 956622,
+      "validation_rows": 240841,
+      "training_histories": 5200,
+      "validation_histories": 1300,
+      "validation_unit": "all labeled rows of held-out histories",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_loss": 1.6445922803501052,
+          "validation_log_loss": 1.5932911704849457,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 38.15321725001559,
+          "validation_seconds": 2.263053791015409
+        },
+        {
+          "epoch": 2,
+          "training_loss": 1.5754945681770243,
+          "validation_log_loss": 1.5708186214718105,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 39.21770920796553,
+          "validation_seconds": 2.2897701659821905
+        },
+        {
+          "epoch": 3,
+          "training_loss": 1.556748374912748,
+          "validation_log_loss": 1.5572851244010986,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 39.0698349159793,
+          "validation_seconds": 2.314186042000074
+        },
+        {
+          "epoch": 4,
+          "training_loss": 1.5465159092977765,
+          "validation_log_loss": 1.551747886372762,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 40.60349266696721,
+          "validation_seconds": 2.2774638750124723
+        },
+        {
+          "epoch": 5,
+          "training_loss": 1.5399306293684927,
+          "validation_log_loss": 1.5483250690748278,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 37.98605383298127,
+          "validation_seconds": 2.2767413330147974
+        },
+        {
+          "epoch": 6,
+          "training_loss": 1.534742075608564,
+          "validation_log_loss": 1.5464488880922003,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 39.63451075000921,
+          "validation_seconds": 2.2906773750437424
+        }
+      ],
+      "validation_log_loss": 1.5464488880922003,
+      "final_validation_log_loss": 1.5464488880922003,
+      "selected_checkpoint": {
+        "path": "results/cnn_wider_cnn_best.pt",
+        "epoch": 6,
+        "validation_log_loss": 1.5464488880922003,
+        "verified_validation_log_loss": 1.5464488880922003,
+        "sha256": "8369e8ddb022e2c11bda25973499684c9b05a677531bb5ce38a1e86603e36e23"
+      },
+      "training_seconds": 234.6648186239181,
+      "experiment_seconds": 248.3990571660106,
+      "timing_note": "Experiment includes training, per-epoch validation and checkpoint writes; excludes setup and checkpoint verification.",
+      "started_at_utc": "2026-11-27T06:33:12.101798+00:00",
+      "device": "mps",
+      "sanity_checks": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ],
+        "trained_model": {
+          "causality": "passed",
+          "padding_and_last_valid": "passed",
+          "output_shape": [
+            3,
+            14
+          ]
+        }
+      },
+      "final_test_enabled": false,
+      "test_labels_accessed": false
+    },
+    "context_one": {
+      "model": "causal_temporal_cnn",
+      "configuration": {
+        "context_length": 1,
+        "embedding_dim": 16,
+        "channels": 64,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 6,
+        "seed": 2210,
+        "num_workers": 0,
+        "optimizer": "Adam",
+        "loss": "cross_entropy",
+        "input": "event_identity_only"
+      },
+      "class_names": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ],
+      "padding_token_id": 0,
+      "parameter_count": 53694,
+      "receptive_field": 63,
+      "effective_context": 1,
+      "training_rows": 956622,
+      "validation_rows": 240841,
+      "training_histories": 5200,
+      "validation_histories": 1300,
+      "validation_unit": "all labeled rows of held-out histories",
+      "epochs": [
+        {
+          "epoch": 1,
+          "training_loss": 1.8612474315602041,
+          "validation_log_loss": 1.84529239384935,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 20.488151042023674,
+          "validation_seconds": 2.3376285409904085
+        },
+        {
+          "epoch": 2,
+          "training_loss": 1.839551167074367,
+          "validation_log_loss": 1.8440453477147616,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 20.314069207990542,
+          "validation_seconds": 2.2662740829982795
+        },
+        {
+          "epoch": 3,
+          "training_loss": 1.838625506953965,
+          "validation_log_loss": 1.8424371216373165,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 20.01458758302033,
+          "validation_seconds": 2.2694090000004508
+        },
+        {
+          "epoch": 4,
+          "training_loss": 1.8380246909129052,
+          "validation_log_loss": 1.8404001726252521,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 19.633039459004067,
+          "validation_seconds": 2.327713834005408
+        },
+        {
+          "epoch": 5,
+          "training_loss": 1.837559860036094,
+          "validation_log_loss": 1.840775203547491,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 19.31200745899696,
+          "validation_seconds": 2.394497416971717
+        },
+        {
+          "epoch": 6,
+          "training_loss": 1.8373414530487584,
+          "validation_log_loss": 1.8399156972680475,
+          "training_examples": 956622,
+          "validation_examples": 240841,
+          "training_seconds": 19.573851874971297,
+          "validation_seconds": 2.227428999962285
+        }
+      ],
+      "validation_log_loss": 1.8399156972680475,
+      "final_validation_log_loss": 1.8399156972680475,
+      "selected_checkpoint": {
+        "path": "results/cnn_context_one_best.pt",
+        "epoch": 6,
+        "validation_log_loss": 1.8399156972680475,
+        "verified_validation_log_loss": 1.8399156972680475,
+        "sha256": "fe2c6d5f03d6900026aff0dae810a23be53ca1df7122357dba3320402e410bc2"
+      },
+      "training_seconds": 119.33570662600687,
+      "experiment_seconds": 133.17788112501148,
+      "timing_note": "Experiment includes training, per-epoch validation and checkpoint writes; excludes setup and checkpoint verification.",
+      "started_at_utc": "2026-11-27T06:37:23.133474+00:00",
+      "device": "mps",
+      "sanity_checks": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ],
+        "trained_model": {
+          "causality": "passed",
+          "padding_and_last_valid": "passed",
+          "output_shape": [
+            3,
+            14
+          ]
+        }
+      },
+      "final_test_enabled": false,
+      "test_labels_accessed": false
+    }
+  },
+  "initial_record_sha256": "7729d84da11655fa4346bb5333e373fa26a4c3657f3fac0fd78175cff296fbb5",
+  "class_names": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "split_source": "results/baseline_result.json",
+  "source_sha256": {
+    "eventflow_data.py": "13cbb8c312d193514d1271898bb608380a057301718592b7b69a120042f2bb16",
+    "results/baseline_result.json": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+    "results/shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32"
+  },
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "device": "mps",
+  "device_probes": {
+    "cpu": {
+      "initial_loss": 2.680983066558838,
+      "final_loss": 2.1901750564575195,
+      "timed_steps": 20,
+      "seconds": 1.4549299579812214,
+      "sanity": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ]
+      }
+    },
+    "mps": {
+      "initial_loss": 2.680982828140259,
+      "final_loss": 2.1901750564575195,
+      "timed_steps": 20,
+      "seconds": 0.1642977090086788,
+      "sanity": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ]
+      }
+    }
+  },
+  "fallback_reason": null,
+  "versions": {
+    "python": "3.12.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "cpu_threads": 4,
+  "final_test_enabled": false,
+  "test_labels_accessed": false,
+  "ai_assistance": "OpenAI Codex assisted implementation, bounded tuning, ablation, execution and interpretation; member must verify LMS disclosure requirements.",
+  "selection": {
+    "experiment": "wider_cnn",
+    "configuration": {
+      "context_length": 32,
+      "embedding_dim": 16,
+      "channels": 64,
+      "kernel_size": 3,
+      "dilations": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "epochs": 6,
+      "seed": 2210,
+      "num_workers": 0,
+      "optimizer": "Adam",
+      "loss": "cross_entropy",
+      "input": "event_identity_only"
+    },
+    "checkpoint": {
+      "path": "results/cnn_wider_cnn_best.pt",
+      "epoch": 6,
+      "validation_log_loss": 1.5464488880922003,
+      "verified_validation_log_loss": 1.5464488880922003,
+      "sha256": "8369e8ddb022e2c11bda25973499684c9b05a677531bb5ce38a1e86603e36e23"
+    },
+    "criterion": "Minimum validation Log Loss across both full-context six-epoch runs; ties favor first run then earliest epoch."
+  },
+  "context_comparison": {
+    "full_context_experiment": "wider_cnn",
+    "training_budget_epochs": 6,
+    "selected_full_context_epoch": 6,
+    "at_selected_full_context_epoch": {
+      "full_context": 1.5464488880922003,
+      "context_one": 1.8399156972680475
+    },
+    "at_final_epoch": {
+      "full_context": 1.5464488880922003,
+      "context_one": 1.8399156972680475
+    },
+    "best_of_six": {
+      "full_context": 1.5464488880922003,
+      "context_one": 1.8399156972680475
+    }
+  },
+  "interpretation": "- **Longer training:** the fresh 32-channel run's epoch-six loss is 1.554779, versus 1.590092 in the archived two-epoch run (difference -0.035312). Within the six-epoch run, epoch two was 1.589970.\n- **Width:** at epoch six, 64 minus 32 channels gives -0.008330 Log Loss. Best-of-six losses are 1.546449 (64) and 1.554779 (32).\n- **Selected full-context checkpoint:** wider_cnn, 64 channels, epoch 6, validation Log Loss 1.546449.\n- **Context:** at epoch six, context one minus context 32 gives +0.293467. The lower full-context loss supports the usefulness of preceding event identities under this training setup. At the selected full-context epoch (6), context one scores 1.839916.",
+  "error_analysis": {
+    "checkpoint": {
+      "path": "results/cnn_wider_cnn_best.pt",
+      "epoch": 6,
+      "validation_log_loss": 1.5464488880922003,
+      "verified_validation_log_loss": 1.5464488880922003,
+      "sha256": "8369e8ddb022e2c11bda25973499684c9b05a677531bb5ce38a1e86603e36e23"
+    },
+    "configuration": {
+      "context_length": 32,
+      "embedding_dim": 16,
+      "channels": 64,
+      "kernel_size": 3,
+      "dilations": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "epochs": 6,
+      "seed": 2210,
+      "num_workers": 0,
+      "optimizer": "Adam",
+      "loss": "cross_entropy",
+      "input": "event_identity_only"
+    },
+    "class_names": [
+      "COMPONENT_REPLACED",
+      "CONTROL_ALERT",
+      "COOLING_ACTIVATED",
+      "COOLING_FAULT",
+      "EMERGENCY_STOP",
+      "LOAD_DECREASE",
+      "LOAD_INCREASE",
+      "MAINTENANCE_CHECK",
+      "PRESSURE_WARNING",
+      "RECOVERY",
+      "ROUTINE_CHECK",
+      "SENSOR_RESET",
+      "TEMP_WARNING",
+      "VIBRATION_WARNING"
+    ],
+    "validation_examples": 240841,
+    "validation_unit": "all labeled rows of held-out histories",
+    "device": "mps",
+    "evaluation_mode": true,
+    "gradients_enabled": false,
+    "retrained": false,
+    "validation_log_loss": 1.546448888092201,
+    "expected_validation_log_loss": 1.5464488880922003,
+    "numerical_tolerance": 1e-05,
+    "absolute_loss_difference": 6.661338147750939e-16,
+    "top1_accuracy": 0.4987273761527315,
+    "inference_seconds": 1.8342140410095453,
+    "completed_at_utc": "2026-11-27T06:52:50.494272+00:00",
+    "versions": {
+      "python": "3.12.2",
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "scikit_learn": "1.7.2"
+    },
+    "confusion_matrix": {
+      "rows": "true_event",
+      "columns": "predicted_event",
+      "counts": [
+        [
+          854,
+          0,
+          374,
+          753,
+          94,
+          17,
+          376,
+          1653,
+          0,
+          4994,
+          0,
+          149,
+          1376,
+          1539
+        ],
+        [
+          35,
+          0,
+          22,
+          101,
+          5,
+          11,
+          214,
+          311,
+          0,
+          757,
+          0,
+          49,
+          331,
+          459
+        ],
+        [
+          81,
+          0,
+          2240,
+          836,
+          97,
+          13,
+          277,
+          899,
+          0,
+          1634,
+          0,
+          73,
+          4618,
+          2758
+        ],
+        [
+          146,
+          0,
+          226,
+          18623,
+          229,
+          3,
+          52,
+          1497,
+          0,
+          792,
+          0,
+          15,
+          1725,
+          794
+        ],
+        [
+          70,
+          0,
+          132,
+          1306,
+          883,
+          5,
+          204,
+          2460,
+          0,
+          2276,
+          0,
+          56,
+          1088,
+          1484
+        ],
+        [
+          80,
+          0,
+          82,
+          144,
+          3,
+          35,
+          518,
+          408,
+          0,
+          2151,
+          0,
+          165,
+          858,
+          1054
+        ],
+        [
+          109,
+          0,
+          93,
+          198,
+          41,
+          26,
+          1109,
+          765,
+          0,
+          3924,
+          0,
+          227,
+          736,
+          1505
+        ],
+        [
+          459,
+          0,
+          521,
+          5889,
+          892,
+          31,
+          660,
+          8328,
+          0,
+          4281,
+          0,
+          256,
+          5276,
+          6368
+        ],
+        [
+          34,
+          0,
+          35,
+          102,
+          10,
+          18,
+          342,
+          398,
+          0,
+          1194,
+          0,
+          87,
+          448,
+          832
+        ],
+        [
+          521,
+          0,
+          482,
+          243,
+          143,
+          19,
+          304,
+          609,
+          0,
+          60723,
+          0,
+          181,
+          590,
+          1045
+        ],
+        [
+          33,
+          0,
+          31,
+          38,
+          10,
+          14,
+          522,
+          135,
+          0,
+          1298,
+          0,
+          84,
+          276,
+          440
+        ],
+        [
+          51,
+          0,
+          60,
+          61,
+          4,
+          12,
+          325,
+          274,
+          0,
+          1215,
+          0,
+          1442,
+          390,
+          565
+        ],
+        [
+          328,
+          0,
+          1377,
+          3374,
+          80,
+          20,
+          462,
+          3194,
+          0,
+          2548,
+          0,
+          196,
+          14101,
+          4468
+        ],
+        [
+          183,
+          0,
+          684,
+          1410,
+          203,
+          17,
+          597,
+          3834,
+          0,
+          3056,
+          0,
+          318,
+          3717,
+          11776
+        ]
+      ]
+    },
+    "per_class": [
+      {
+        "event_class": "COMPONENT_REPLACED",
+        "support": 12179,
+        "correct": 854,
+        "accuracy_recall": 0.0701206995648247,
+        "average_log_loss": 2.6638131514542653
+      },
+      {
+        "event_class": "CONTROL_ALERT",
+        "support": 2295,
+        "correct": 0,
+        "accuracy_recall": 0.0,
+        "average_log_loss": 4.2667057168460305
+      },
+      {
+        "event_class": "COOLING_ACTIVATED",
+        "support": 13526,
+        "correct": 2240,
+        "accuracy_recall": 0.16560697915126424,
+        "average_log_loss": 2.103046106218588
+      },
+      {
+        "event_class": "COOLING_FAULT",
+        "support": 24102,
+        "correct": 18623,
+        "accuracy_recall": 0.7726744668492241,
+        "average_log_loss": 0.90393991948229
+      },
+      {
+        "event_class": "EMERGENCY_STOP",
+        "support": 9964,
+        "correct": 883,
+        "accuracy_recall": 0.08861902850260939,
+        "average_log_loss": 2.709557077733015
+      },
+      {
+        "event_class": "LOAD_DECREASE",
+        "support": 5498,
+        "correct": 35,
+        "accuracy_recall": 0.006365951255001819,
+        "average_log_loss": 3.225522713443033
+      },
+      {
+        "event_class": "LOAD_INCREASE",
+        "support": 8733,
+        "correct": 1109,
+        "accuracy_recall": 0.12698957975495248,
+        "average_log_loss": 2.656202800429399
+      },
+      {
+        "event_class": "MAINTENANCE_CHECK",
+        "support": 32961,
+        "correct": 8328,
+        "accuracy_recall": 0.25266223718940567,
+        "average_log_loss": 1.6998492053539345
+      },
+      {
+        "event_class": "PRESSURE_WARNING",
+        "support": 3500,
+        "correct": 0,
+        "accuracy_recall": 0.0,
+        "average_log_loss": 3.806878583251897
+      },
+      {
+        "event_class": "RECOVERY",
+        "support": 64860,
+        "correct": 60723,
+        "accuracy_recall": 0.9362164662349676,
+        "average_log_loss": 0.46536851754518876
+      },
+      {
+        "event_class": "ROUTINE_CHECK",
+        "support": 2881,
+        "correct": 0,
+        "accuracy_recall": 0.0,
+        "average_log_loss": 3.639562373470441
+      },
+      {
+        "event_class": "SENSOR_RESET",
+        "support": 4399,
+        "correct": 1442,
+        "accuracy_recall": 0.3278017731302569,
+        "average_log_loss": 2.745780871660235
+      },
+      {
+        "event_class": "TEMP_WARNING",
+        "support": 30148,
+        "correct": 14101,
+        "accuracy_recall": 0.46772588563088763,
+        "average_log_loss": 1.565727844264358
+      },
+      {
+        "event_class": "VIBRATION_WARNING",
+        "support": 25795,
+        "correct": 11776,
+        "accuracy_recall": 0.4565225818957162,
+        "average_log_loss": 1.6572225775424272
+      }
+    ],
+    "top_five_incorrect_pairs": [
+      {
+        "true_event": "MAINTENANCE_CHECK",
+        "predicted_event": "VIBRATION_WARNING",
+        "count": 6368
+      },
+      {
+        "true_event": "MAINTENANCE_CHECK",
+        "predicted_event": "COOLING_FAULT",
+        "count": 5889
+      },
+      {
+        "true_event": "MAINTENANCE_CHECK",
+        "predicted_event": "TEMP_WARNING",
+        "count": 5276
+      },
+      {
+        "true_event": "COMPONENT_REPLACED",
+        "predicted_event": "RECOVERY",
+        "count": 4994
+      },
+      {
+        "true_event": "COOLING_ACTIVATED",
+        "predicted_event": "TEMP_WARNING",
+        "count": 4618
+      }
+    ],
+    "example_selection": "Descending predicted confidence among incorrect examples; distinct true/predicted pairs and sequence IDs; ties follow validation order. Illustrative, not a random sample.",
+    "high_confidence_errors": [
+      {
+        "validation_example_index": 87875,
+        "sequence_id": "TR02363",
+        "observed_through_event_index": 72,
+        "context_length": 32,
+        "observed_events": [
+          "ROUTINE_CHECK",
+          "RECOVERY",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "RECOVERY",
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE",
+          "RECOVERY",
+          "COOLING_ACTIVATED",
+          "RECOVERY",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "true_next_event": "COMPONENT_REPLACED",
+        "predicted_next_event": "RECOVERY",
+        "predicted_probability": 0.9809597231396796,
+        "true_probability": 0.0134728684990581,
+        "log_loss": 4.307077356587232,
+        "probabilities": {
+          "COMPONENT_REPLACED": 0.0134728684990581,
+          "CONTROL_ALERT": 0.000149186847468675,
+          "COOLING_ACTIVATED": 6.496559270339397e-05,
+          "COOLING_FAULT": 0.0004748873845014449,
+          "EMERGENCY_STOP": 0.0013139325329390847,
+          "LOAD_DECREASE": 0.000261775705938887,
+          "LOAD_INCREASE": 0.0013141097555092408,
+          "MAINTENANCE_CHECK": 0.0008041521071943657,
+          "PRESSURE_WARNING": 0.00013372531576657823,
+          "RECOVERY": 0.9809597231396796,
+          "ROUTINE_CHECK": 0.0004349410178239801,
+          "SENSOR_RESET": 0.00014331241296151087,
+          "TEMP_WARNING": 6.21041841675991e-05,
+          "VIBRATION_WARNING": 0.0004103155042876368
+        }
+      },
+      {
+        "validation_example_index": 222649,
+        "sequence_id": "TR05942",
+        "observed_through_event_index": 95,
+        "context_length": 32,
+        "observed_events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "VIBRATION_WARNING",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "true_next_event": "EMERGENCY_STOP",
+        "predicted_next_event": "RECOVERY",
+        "predicted_probability": 0.9788335060653479,
+        "true_probability": 0.0008560742494215101,
+        "log_loss": 7.063153445605827,
+        "probabilities": {
+          "COMPONENT_REPLACED": 0.004769099653077304,
+          "CONTROL_ALERT": 0.0006323532734520719,
+          "COOLING_ACTIVATED": 0.0003386106438008219,
+          "COOLING_FAULT": 0.0007800500863432392,
+          "EMERGENCY_STOP": 0.0008560742494215101,
+          "LOAD_DECREASE": 0.00128131510866936,
+          "LOAD_INCREASE": 0.004671969769502147,
+          "MAINTENANCE_CHECK": 0.00400517269316269,
+          "PRESSURE_WARNING": 0.0006771570300096471,
+          "RECOVERY": 0.9788335060653479,
+          "ROUTINE_CHECK": 0.001317880052308518,
+          "SENSOR_RESET": 0.0007647398967759355,
+          "TEMP_WARNING": 0.0008004202492714392,
+          "VIBRATION_WARNING": 0.0002716512288574029
+        }
+      },
+      {
+        "validation_example_index": 28629,
+        "sequence_id": "TR00809",
+        "observed_through_event_index": 84,
+        "context_length": 32,
+        "observed_events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "RECOVERY",
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "true_next_event": "LOAD_INCREASE",
+        "predicted_next_event": "RECOVERY",
+        "predicted_probability": 0.9782473137708626,
+        "true_probability": 0.0035994270150502567,
+        "log_loss": 5.626980608673805,
+        "probabilities": {
+          "COMPONENT_REPLACED": 0.0070916284558158425,
+          "CONTROL_ALERT": 0.0004588044878628337,
+          "COOLING_ACTIVATED": 0.00047767233846098586,
+          "COOLING_FAULT": 0.00021817349367905155,
+          "EMERGENCY_STOP": 0.0012659581878186937,
+          "LOAD_DECREASE": 0.0013692346878880766,
+          "LOAD_INCREASE": 0.0035994270150502567,
+          "MAINTENANCE_CHECK": 0.002764049413751803,
+          "PRESSURE_WARNING": 0.0005764525496671499,
+          "RECOVERY": 0.9782473137708626,
+          "ROUTINE_CHECK": 0.0011730694841101466,
+          "SENSOR_RESET": 0.0007780382434646579,
+          "TEMP_WARNING": 0.0008490122334951286,
+          "VIBRATION_WARNING": 0.0011311656380726845
+        }
+      }
+    ],
+    "observed_summary": "Across 240,841 validation examples, top-1 accuracy is 49.87% and Log Loss is 1.546449. Lowest-recall classes: CONTROL_ALERT: 0.00% recall (n=2,295); PRESSURE_WARNING: 0.00% recall (n=3,500); ROUTINE_CHECK: 0.00% recall (n=2,881). Highest per-class average Log Loss: CONTROL_ALERT: 4.2667; PRESSURE_WARNING: 3.8069; ROUTINE_CHECK: 3.6396. The most frequent incorrect pair is MAINTENANCE_CHECK \u2192 VIBRATION_WARNING (6,368 examples).",
+    "interpretation_limits": "Sensor/time omission is a hypothesis, not a measured cause. Validation was used for checkpoint selection; one seed; examples selected for high confidence, not representativeness or calibration.",
+    "final_test_enabled": false,
+    "test_labels_accessed": false,
+    "ai_assistance": "OpenAI Codex assisted Stage 3 implementation, execution and interpretation; existing course-policy disclosure remains applicable."
+  }
+}
