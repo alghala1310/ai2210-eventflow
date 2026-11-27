@@ -1,0 +1,145 @@
+{
+  "experiment": "add_recent_10_event_counts",
+  "window_length": 10,
+  "includes_current_event": true,
+  "early_history_rule": "Use all observed events when fewer than ten are available",
+  "training_rows": 956622,
+  "validation_rows": 240841,
+  "training_histories": 5200,
+  "validation_histories": 1300,
+  "validation_unit": "all labeled rows of the same held-out histories as the baseline",
+  "class_names": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "logistic_regression": {
+    "max_iter": 400,
+    "C": 1.0,
+    "solver": "lbfgs"
+  },
+  "preprocessing": {
+    "categorical": "most-frequent imputation then one-hot encoding with unknown categories ignored",
+    "numeric": "median imputation then standardization, including new count features",
+    "fit_partition": "training histories only"
+  },
+  "split_record": "results/baseline_result.json",
+  "split_record_sha256": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "count_feature_seconds": 1.1675280409999687,
+  "runs": [
+    {
+      "model": "current_row",
+      "validation_log_loss": 1.7907218431200782,
+      "fit_seconds": 11.932311665999805,
+      "iterations": [
+        86
+      ],
+      "converged": true,
+      "convergence_warnings": [],
+      "categorical_features": [
+        "event_type",
+        "subsystem",
+        "shift_code",
+        "operator_group",
+        "device_family",
+        "firmware_channel"
+      ],
+      "numeric_features": [
+        "severity",
+        "load_reading",
+        "temperature_reading",
+        "temp_probe_b",
+        "vibration_reading",
+        "vibration_probe_b",
+        "pressure_reading",
+        "power_draw",
+        "coolant_flow",
+        "control_signal",
+        "ambient_index",
+        "efficiency_estimate",
+        "acoustic_level",
+        "telemetry_ch_1",
+        "telemetry_ch_3",
+        "telemetry_ch_4",
+        "telemetry_ch_2"
+      ]
+    },
+    {
+      "model": "current_row_plus_recent_10_counts",
+      "validation_log_loss": 1.6726053340956326,
+      "fit_seconds": 12.883188625000003,
+      "iterations": [
+        88
+      ],
+      "converged": true,
+      "convergence_warnings": [],
+      "categorical_features": [
+        "event_type",
+        "subsystem",
+        "shift_code",
+        "operator_group",
+        "device_family",
+        "firmware_channel"
+      ],
+      "numeric_features": [
+        "severity",
+        "load_reading",
+        "temperature_reading",
+        "temp_probe_b",
+        "vibration_reading",
+        "vibration_probe_b",
+        "pressure_reading",
+        "power_draw",
+        "coolant_flow",
+        "control_signal",
+        "ambient_index",
+        "efficiency_estimate",
+        "acoustic_level",
+        "telemetry_ch_1",
+        "telemetry_ch_3",
+        "telemetry_ch_4",
+        "telemetry_ch_2",
+        "recent_10_count_COMPONENT_REPLACED",
+        "recent_10_count_CONTROL_ALERT",
+        "recent_10_count_COOLING_ACTIVATED",
+        "recent_10_count_COOLING_FAULT",
+        "recent_10_count_EMERGENCY_STOP",
+        "recent_10_count_LOAD_DECREASE",
+        "recent_10_count_LOAD_INCREASE",
+        "recent_10_count_MAINTENANCE_CHECK",
+        "recent_10_count_PRESSURE_WARNING",
+        "recent_10_count_RECOVERY",
+        "recent_10_count_ROUTINE_CHECK",
+        "recent_10_count_SENSOR_RESET",
+        "recent_10_count_TEMP_WARNING",
+        "recent_10_count_VIBRATION_WARNING"
+      ]
+    }
+  ],
+  "baseline_reproduction_difference": 0.0,
+  "log_loss_change_with_counts": -0.11811650902444559,
+  "relative_log_loss_reduction_percent": 6.596027712413691,
+  "improved_on_this_validation_split": true,
+  "versions": {
+    "python": "3.12.2",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.7.2"
+  }
+}
