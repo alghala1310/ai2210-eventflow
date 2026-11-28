@@ -1,0 +1,220 @@
+{
+  "analysis": "gru_continuation_event_frequencies",
+  "source_file": "results/gru_result.json",
+  "source_sha256": "8b15f43604fb28ef8e96f88e7690c7222e192c128f0d902bb675a8e9889f9997",
+  "split_record": "results/baseline_result.json",
+  "split_record_sha256": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "class_order": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "generation_seed": 2211,
+  "prefixes": 20,
+  "samples_per_prefix": 5,
+  "continuation_length": 10,
+  "real_events": 200,
+  "generated_events": 1000,
+  "jensen_shannon_divergence_bits": 0.024206968485915147,
+  "metric_definition": "Half KL(real || midpoint) plus half KL(generated || midpoint), base 2. This is the squared scipy Jensen-Shannon distance.",
+  "aggregation": "Pool continuation events within each source, then normalize each source separately. Equal lengths and sample counts give each prefix equal weight within each source.",
+  "most_overproduced": [
+    {
+      "event_type": "VIBRATION_WARNING",
+      "real_count": 14,
+      "generated_count": 112,
+      "real_frequency": 0.07,
+      "generated_frequency": 0.112,
+      "generated_minus_real_percentage_points": 4.199999999999999
+    },
+    {
+      "event_type": "EMERGENCY_STOP",
+      "real_count": 2,
+      "generated_count": 39,
+      "real_frequency": 0.01,
+      "generated_frequency": 0.039,
+      "generated_minus_real_percentage_points": 2.9
+    },
+    {
+      "event_type": "LOAD_DECREASE",
+      "real_count": 5,
+      "generated_count": 45,
+      "real_frequency": 0.025,
+      "generated_frequency": 0.045,
+      "generated_minus_real_percentage_points": 1.9999999999999998
+    }
+  ],
+  "most_underproduced": [
+    {
+      "event_type": "RECOVERY",
+      "real_count": 73,
+      "generated_count": 327,
+      "real_frequency": 0.365,
+      "generated_frequency": 0.327,
+      "generated_minus_real_percentage_points": -3.799999999999998
+    },
+    {
+      "event_type": "SENSOR_RESET",
+      "real_count": 10,
+      "generated_count": 16,
+      "real_frequency": 0.05,
+      "generated_frequency": 0.016,
+      "generated_minus_real_percentage_points": -3.4000000000000004
+    },
+    {
+      "event_type": "MAINTENANCE_CHECK",
+      "real_count": 29,
+      "generated_count": 121,
+      "real_frequency": 0.145,
+      "generated_frequency": 0.121,
+      "generated_minus_real_percentage_points": -2.3999999999999995
+    }
+  ],
+  "event_frequencies": [
+    {
+      "event_type": "COMPONENT_REPLACED",
+      "real_count": 8,
+      "generated_count": 34,
+      "real_frequency": 0.04,
+      "generated_frequency": 0.034,
+      "generated_minus_real_percentage_points": -0.5999999999999999
+    },
+    {
+      "event_type": "CONTROL_ALERT",
+      "real_count": 3,
+      "generated_count": 6,
+      "real_frequency": 0.015,
+      "generated_frequency": 0.006,
+      "generated_minus_real_percentage_points": -0.8999999999999999
+    },
+    {
+      "event_type": "COOLING_ACTIVATED",
+      "real_count": 11,
+      "generated_count": 54,
+      "real_frequency": 0.055,
+      "generated_frequency": 0.054,
+      "generated_minus_real_percentage_points": -0.10000000000000009
+    },
+    {
+      "event_type": "COOLING_FAULT",
+      "real_count": 6,
+      "generated_count": 38,
+      "real_frequency": 0.03,
+      "generated_frequency": 0.038,
+      "generated_minus_real_percentage_points": 0.8
+    },
+    {
+      "event_type": "EMERGENCY_STOP",
+      "real_count": 2,
+      "generated_count": 39,
+      "real_frequency": 0.01,
+      "generated_frequency": 0.039,
+      "generated_minus_real_percentage_points": 2.9
+    },
+    {
+      "event_type": "LOAD_DECREASE",
+      "real_count": 5,
+      "generated_count": 45,
+      "real_frequency": 0.025,
+      "generated_frequency": 0.045,
+      "generated_minus_real_percentage_points": 1.9999999999999998
+    },
+    {
+      "event_type": "LOAD_INCREASE",
+      "real_count": 11,
+      "generated_count": 53,
+      "real_frequency": 0.055,
+      "generated_frequency": 0.053,
+      "generated_minus_real_percentage_points": -0.20000000000000018
+    },
+    {
+      "event_type": "MAINTENANCE_CHECK",
+      "real_count": 29,
+      "generated_count": 121,
+      "real_frequency": 0.145,
+      "generated_frequency": 0.121,
+      "generated_minus_real_percentage_points": -2.3999999999999995
+    },
+    {
+      "event_type": "PRESSURE_WARNING",
+      "real_count": 3,
+      "generated_count": 27,
+      "real_frequency": 0.015,
+      "generated_frequency": 0.027,
+      "generated_minus_real_percentage_points": 1.2
+    },
+    {
+      "event_type": "RECOVERY",
+      "real_count": 73,
+      "generated_count": 327,
+      "real_frequency": 0.365,
+      "generated_frequency": 0.327,
+      "generated_minus_real_percentage_points": -3.799999999999998
+    },
+    {
+      "event_type": "ROUTINE_CHECK",
+      "real_count": 5,
+      "generated_count": 18,
+      "real_frequency": 0.025,
+      "generated_frequency": 0.018,
+      "generated_minus_real_percentage_points": -0.7000000000000003
+    },
+    {
+      "event_type": "SENSOR_RESET",
+      "real_count": 10,
+      "generated_count": 16,
+      "real_frequency": 0.05,
+      "generated_frequency": 0.016,
+      "generated_minus_real_percentage_points": -3.4000000000000004
+    },
+    {
+      "event_type": "TEMP_WARNING",
+      "real_count": 20,
+      "generated_count": 110,
+      "real_frequency": 0.1,
+      "generated_frequency": 0.11,
+      "generated_minus_real_percentage_points": 0.9999999999999996
+    },
+    {
+      "event_type": "VIBRATION_WARNING",
+      "real_count": 14,
+      "generated_count": 112,
+      "real_frequency": 0.07,
+      "generated_frequency": 0.112,
+      "generated_minus_real_percentage_points": 4.199999999999999
+    }
+  ],
+  "source_checks": {
+    "validation_membership": true,
+    "real_futures_match_course_data": true,
+    "observed_contexts_match_course_data": true,
+    "sample_lengths_and_classes": true
+  },
+  "limitations": [
+    "Only 20 distinct held-out histories are represented in the supplied rollout file.",
+    "Multiple samples share each prefix and should not be treated as independent histories.",
+    "Finite real and generated samples introduce sampling variability. No significance claim or universal quality threshold is assigned.",
+    "Marginal event frequencies do not measure event ordering, long-range structure, diversity, or memorization."
+  ],
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.9.2"
+  }
+}

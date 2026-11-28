@@ -102,6 +102,44 @@ For the oral exam, explain the following points.
 
 The reusable `recent_event_counts` function preserves input row alignment and uses event-index ordering within a history. Its checks were exercised against an independent small-data reference, including shuffled rows, early histories, sequence boundaries, future-event changes, and target-column changes. The full-data run also verifies that count totals equal the number of available events capped at ten.
 
+## Generation-frequency analysis
+
+Member 1's analysis uses the saved GRU rollouts in `results/gru_result.json`. It verifies all 20 prefixes belong to the saved validation histories, checks their observed contexts and real futures against the course data, and checks sample lengths and class membership. Observed prefix events are excluded from the frequency counts.
+
+Reproduce the analysis and charts from the repository root using the locked environment and the local course history CSVs.
+
+```sh
+uv sync --locked
+uv run --locked python eventflow_generation_frequencies.py
+```
+
+The source contains 20 real continuations of 10 events each, giving 200 real events. There are five generated continuations per prefix, giving 100 generated continuations and 1,000 generated events. Each source is normalized separately to event-frequency probabilities. Equal continuation lengths and sample counts give every prefix equal weight within each source.
+
+The measured **Jensen-Shannon divergence is 0.0242069685 bits** using base-2 logarithms. This is the squared value returned by SciPy's `jensenshannon` distance function. Divergence ranges from zero for identical distributions to one bit for disjoint distributions. Zero-frequency classes need no added smoothing for this calculation.
+
+| Event | Real frequency | Generated frequency | Generated minus real |
+| --- | --- | --- | --- |
+| VIBRATION_WARNING | 7.0% | 11.2% | +4.2 percentage points |
+| EMERGENCY_STOP | 1.0% | 3.9% | +2.9 percentage points |
+| RECOVERY | 36.5% | 32.7% | -3.8 percentage points |
+| SENSOR_RESET | 5.0% | 1.6% | -3.4 percentage points |
+| MAINTENANCE_CHECK | 14.5% | 12.1% | -2.4 percentage points |
+
+The rollouts preserve RECOVERY as the most frequent event, while producing more VIBRATION_WARNING and EMERGENCY_STOP events and fewer RECOVERY and SENSOR_RESET events than the sampled real futures. These are descriptive findings for the saved prefixes. The evaluation covers only 20 distinct histories, multiple generated samples share each prefix, and both empirical distributions have sampling variability. No statistical-significance claim or universal quality threshold is assigned.
+
+![Real and generated event-frequency comparison](results/gru_event_frequencies.svg)
+
+The complete per-class count and frequency table is in `results/gru_event_frequencies.csv`. The metric, source and split fingerprints, verification results, differences, versions, and limitations are recorded in `results/gru_frequency_analysis.json`. Figures are saved as SVG and PNG for the report and presentation. Matplotlib is included in the dependency file and lock for reproduction.
+
+For the oral exam, explain the following steps.
+
+1. Check that every prefix belongs to the held-out validation histories and that its saved real continuation is correct.
+2. Count event identities in the real and sampled future continuations. Keep the observed context outside the counts.
+3. Divide each class count by its source's total, so 200 real events and 1,000 generated events can be compared as percentages.
+4. Calculate base-2 Jensen-Shannon divergence between those probability distributions. Distinguish divergence from its square-root distance.
+5. Describe the largest overproduced and underproduced events using percentage-point differences.
+6. Explain that this diagnostic measures marginal frequencies. Member 3's event-ordering and diversity analyses are needed to assess other aspects of generation quality.
+
 ## Confirmed course checklist
 
 Source materials are the course `AI2210 - Project.pdf` and `template.ipynb`.
