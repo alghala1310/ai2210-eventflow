@@ -140,6 +140,41 @@ For the oral exam, explain the following steps.
 5. Describe the largest overproduced and underproduced events using percentage-point differences.
 6. Explain that this diagnostic measures marginal frequencies. Member 3's event-ordering and diversity analyses are needed to assess other aspects of generation quality.
 
+## Draft model comparison and provisional recommendation
+
+This comparison brings together Member 1's classical experiments, Member 2's GRU results, and Member 3's saved CNN results. It is a draft pending PR #6's environment/checkpoint reproduction checks and team agreement. The CNN source snapshot used here is commit `0891a89e0148e3b1ea73e23ffbf9d4953db47ec0` on `member3-cnn`.
+
+| Model | Validation log loss | Observed context | Training budget | Recorded time |
+| --- | --- | --- | --- | --- |
+| Original logistic regression | 1.790722 | Current row | lbfgs, maximum 400 iterations | 12.3 s CPU preprocessing + fit |
+| Logistic regression with counts | 1.672605 | Latest 10 event counts + current row | lbfgs, maximum 400 iterations | 12.9 s CPU preprocessing + fit, excluding count construction |
+| GRU, 64 hidden units | 1.554933 | Latest 32 event identities | 2 epochs | Unrecorded |
+| Causal temporal CNN, 64 channels | **1.546449** | Latest 32 event identities | 6 epochs | 234.7 s Apple MPS training only |
+
+These four rows represent three model families. The two logistic rows share the same modeling approach. Lower multiclass log loss means more probability was assigned to the true next events on average. All reported evaluations cover 240,841 labeled validation rows. The CNN split-contract hashes match the exact baseline training and validation history assignments, and all recorded class orders agree. The GRU notebook uses the shared loader, although its result JSON does not store explicit sequence IDs.
+
+**Provisional recommendation.** The selected CNN has the lowest recorded validation log loss. Its loss is 0.008484 lower than the selected GRU, about a 0.546% relative reduction. Recommend it as the candidate final predictive model, subject to fresh-environment checkpoint reproduction and the team's review. This comparison itself does not freeze model choices or perform test evaluation.
+
+Important differences to explain in the report and presentation follow.
+
+- The logistic models use the current event, categorical context, and sensor readings. The two deep models use event identities only.
+- The CNN received six epochs, compared with two for the GRU. The CNN selected its checkpoint across two full-context configurations and their six epochs. The GRU compared two hidden sizes at the end of two epochs. These are different training and model-selection budgets.
+- The CNN used Apple GPU acceleration through MPS, while the GRU used CPU. The recorded times also cover different operations. The GRU runtime is absent from its saved result. This evidence cannot establish which deep architecture is faster.
+- The selected CNN's training-only time is 234.7 seconds. Its recorded experiment time, including per-epoch validation and checkpoint writes, is 248.4 seconds. Both exclude setup and subsequent checkpoint verification. Neither number includes the other CNN tuning/ablation runs.
+- The small CNN-GRU gap is measured on one validation split and seed. The evidence does not establish statistical significance or isolate an architecture-only effect.
+
+Rebuild the comparison from the saved records using the following command after PR #6 supplies `results/cnn_result.json` and `results/cnn_data_contract.json`.
+
+```sh
+uv run --locked python summarize_models.py
+```
+
+Before PR #6 is merged, run the command in a working copy that also contains those two CNN metadata files from the source snapshot above. They are supplied by Member 3's PR. This comparison PR adds no duplicate CNN records or weights. Building this table requires JSON records only and does not train models or load checkpoints.
+
+The table is saved in `results/model_comparison.csv`. The full settings, source-file fingerprints, compatibility checks, timing definitions, caveats, and pending selection steps are saved in `results/model_comparison.json`. If Member 3 changes the CNN results, regenerate this comparison and review the recommendation again.
+
+Before the final evaluation, complete the CNN dependency/checkpoint check, merge the model contribution, agree on the selected model and final-training procedure, and record the frozen settings. Then evaluate on the common test set. Explain this validation-based decision process in the report and presentation.
+
 ## Confirmed course checklist
 
 Source materials are the course `AI2210 - Project.pdf` and `template.ipynb`.
