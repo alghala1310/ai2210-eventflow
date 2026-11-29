@@ -62,7 +62,7 @@ tokens, target_id, length = train_windows[0]
 - Temporal windows return `(tokens, target_id, length)`. Each includes at most the latest 32 observed events, ending at the current event, and predicts the event immediately after it. Windows remain within one history. Every labeled baseline row has a corresponding window in the same order.
 - Input event token IDs are 1 through 14. Zero is reserved for padding. Output class IDs are 0 through 13 in `prepared.class_names` order. Input token IDs and output class IDs differ by one.
 - Windows are padded on the right. The last real event is at `length - 1`. A GRU should use packed sequences or gather its output at that position. A CNN should use causal convolutions and take its prediction at that position. Mask padding appropriately.
-- Windows are built on demand, so the helper avoids materializing every context window in memory. It uses NumPy and pandas and introduces no deep-learning dependency. PyTorch can wrap this sequence with a DataLoader in the shared locked environment.
+- Windows are built on demand, so the helper avoids materializing every context window in memory. It uses NumPy and pandas and introduces no deep-learning dependency. PyTorch can wrap this sequence with a DataLoader after the team adds its training environment.
 - The returned history frames preserve observed numeric and categorical columns for later feature engineering. Initial temporal windows contain event identities only. This is a proposed starting representation for the two deep models and supports generation without future sensor readings.
 - Keep validation histories independent. Train imputers, scalers, vocabularies for other categorical features, and model weights using fitting histories only.
 - Keep class-probability columns in `prepared.class_names` order, and evaluate the same validation examples. Document any sampling or alternative prefix-based evaluation separately.
@@ -198,37 +198,31 @@ results across devices or PyTorch versions.
 
 ### Environment and reproduction
 
-Use Python 3.12.2 and the shared locked environment.
+Use Python 3.12.2 and the existing project environment:
 
 ```sh
-uv sync --locked
-uv run --locked jupyter lab
+uv run --no-sync jupyter lab
 ```
 
-PyTorch 2.15.0 is included in `pyproject.toml` and `uv.lock`, matching the version used to train both deep models. The project also retains the Matplotlib dependency used by Member 1's frequency chart. NumPy and SciPy versions remain fixed in the lockfile.
-
-To independently check the saved selected CNN on CPU, run the following command from the repository root with the course history CSVs in local `data/`.
+PyTorch 2.15.0 is installed locally but is **not yet in the shared lockfile**.
+`--no-sync` preserves that installation; it does not install missing dependencies.
+Until the team updates the dependency files together, a new environment needs the
+recorded PyTorch version installed explicitly (after `uv sync --locked`):
 
 ```sh
-uv run --locked python verify_cnn_checkpoint.py
+uv pip install --python .venv/bin/python 'torch==2.15.0'
+uv run --no-sync python -c 'import torch, scipy; print(torch.__version__, scipy.__version__)'
 ```
 
-This reads only the `CausalCNN` class definition from the notebook, loads the selected weights using `weights_only=True` and CPU mapping, and checks all 240,841 shared validation examples. It checks checkpoint integrity, class order, data/split compatibility, target alignment, probability validity, and agreement with a separate scikit-learn Log Loss calculation. Model weights stay unchanged throughout evaluation.
-
-The predefined absolute tolerance is `1e-5`, allowing small numerical differences between the original Apple MPS evaluation and this CPU review. The result is written to `results/cnn_checkpoint_review.json`. This command performs evaluation only. Model training and final test evaluation remain separate stages.
-
-### Independent checkpoint review
-
-The selected epoch-six CNN checkpoint was independently evaluated in a newly created Python 3.12.2 virtual environment installed from the updated lockfile, with system site packages disabled and PyTorch loaded from that environment.
-
-- Original recorded validation Log Loss was **1.5464488880922003** on Apple MPS.
-- Independently measured CPU Log Loss was **1.5464488886608527** across all **240,841** validation examples.
-- Absolute difference was **5.6865e-10**, within the predefined **1e-5** tolerance.
-- A separate scikit-learn Log Loss calculation agreed with the PyTorch calculation.
-- Checkpoint hashes, shared targets, class order, and probability checks passed. Weights and the checkpoint file remained unchanged.
-- The evaluation used the saved model. Training and test-label evaluation were outside this review.
-
-The complete evidence, versions, lockfile fingerprint, configuration and checks are in `results/cnn_checkpoint_review.json`. Architecture, padding and future-event invariance checks were also exercised on the notebook model definition.
+Do not run a subsequent ordinary `uv sync` expecting unlisted PyTorch to survive.
+After team coordination, the proposed direct additions to `pyproject.toml` are
+`numpy==2.5.4`, `scipy==1.18.1`, and `torch==2.15.0`; retain the existing
+`jupyterlab==4.2.5`, `pandas==2.3.3`, and `scikit-learn==1.7.2`. NumPy and SciPy
+already have these versions in `uv.lock` but should be explicit because our code
+imports them. PyTorch supports both deep models; SciPy supplies the generation JSD.
+IPython display and notebook execution tools are already supplied by the Jupyter
+stack. The proposed dependency update must be resolved, locked and tested by the
+team; it has not been applied in this contribution. No plotting package is needed.
 
 In `EventFlow_CNN.ipynb`:
 
@@ -259,7 +253,7 @@ shared-code updates do not block evaluation; data/split changes still do.
 ### Saved-sequence generation diagnostics
 
 ```sh
-uv run --locked python generation_diagnostics.py
+uv run --no-sync python generation_diagnostics.py
 ```
 
 This uses Maha's saved GRU samples in `results/gru_result.json`, verifies them
