@@ -140,6 +140,40 @@ For the oral exam, explain the following steps.
 5. Describe the largest overproduced and underproduced events using percentage-point differences.
 6. Explain that this diagnostic measures marginal frequencies. Member 3's event-ordering and diversity analyses are needed to assess other aspects of generation quality.
 
+## PyTorch setup and independent CNN review
+
+The shared environment includes `torch==2.15.0`, matching the version used for the team's deep models. Install the committed environment with `uv sync --locked`. The existing Matplotlib dependency and all previously locked package versions are retained.
+
+This setup and review contribution is separate from Member 3's CNN contribution in PR #6. The review used the selected CNN files from commit `0891a89e0148e3b1ea73e23ffbf9d4953db47ec0`.
+
+### Reproduce the checkpoint review
+
+With the CNN notebook, result/contract JSON files, and selected checkpoint supplied by PR #6 available in the working copy, run the following commands.
+
+```sh
+uv sync --locked
+uv run --locked python verify_cnn_checkpoint.py
+```
+
+Before PR #6 is merged, obtain those CNN files from that contribution. This setup contribution leaves the model files and weights with their original author.
+
+The verifier reads only the `CausalCNN` class definition from the notebook and loads the selected weights on CPU using `weights_only=True`. It checks checkpoint integrity, data/split compatibility, targets, class order, probability validity, and complete validation coverage. It compares PyTorch cross-entropy with a separate scikit-learn Log Loss calculation and checks that model parameters stay unchanged.
+
+### Measured fresh-environment result
+
+A newly created Python 3.12.2 virtual environment was installed from the updated lockfile, with system site packages disabled and PyTorch loaded from that environment.
+
+| Check | Result |
+| --- | --- |
+| Validation examples | 240,841 |
+| Original recorded Log Loss on Apple MPS | 1.5464488880922003 |
+| Independent CPU Log Loss | 1.5464488886608527 |
+| Absolute difference | 5.6865e-10 |
+| Predefined absolute tolerance | 1e-5 |
+| Outcome | Passed |
+
+Evidence and source/lockfile fingerprints are recorded in `results/cnn_checkpoint_review.json`. The tolerance allows small CPU-versus-MPS numerical differences. The evaluation used the saved weights. Model training and test evaluation remain separate steps.
+
 ## Confirmed course checklist
 
 Source materials are the course `AI2210 - Project.pdf` and `template.ipynb`.
