@@ -11,6 +11,7 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
     filenames = [
         "baseline_result.json", "recent_10_counts_result.json", "gru_result.json",
         "cnn_result.json", "cnn_data_contract.json", "shared_data_check.json",
+        "cnn_checkpoint_review.json",
     ]
     records = {}
     provenance = {}
@@ -27,6 +28,7 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
     cnn = records["cnn_result.json"]
     contract = records["cnn_data_contract.json"]
     shared = records["shared_data_check.json"]
+    review = records["cnn_checkpoint_review.json"]
     for record in [counts, cnn, contract]:
         if record["data_sha256"] != baseline["data_sha256"]:
             raise ValueError("Model records reference different course data")
@@ -58,6 +60,23 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
         raise ValueError("Selected CNN score disagrees with its checkpoint metadata")
     if not math.isclose(selected_cnn["validation_log_loss"], selection["checkpoint"]["verified_validation_log_loss"], rel_tol=0, abs_tol=1e-5):
         raise ValueError("CNN author's checkpoint verification disagrees with its selected score")
+    if review["passed"] is not True or not all(review["checks"].values()):
+        raise ValueError("Independent CNN checkpoint review has not passed")
+    if review["checkpoint_sha256"] != selection["checkpoint"]["sha256"]:
+        raise ValueError("Independent review evaluated a different CNN checkpoint")
+    if review["record_sha256"] != provenance["cnn_result.json"] or review["contract_sha256"] != provenance["cnn_data_contract.json"]:
+        raise ValueError("CNN metadata changed since the independent checkpoint review")
+    if review["class_order"] != class_names or review["configuration"] != selected_cnn["configuration"]:
+        raise ValueError("Independent review has a different class order or CNN configuration")
+    if review["validation_examples"] != baseline["validation_rows"]:
+        raise ValueError("Independent review evaluated different validation examples")
+    if review["training_performed"] or review["test_labels_accessed"]:
+        raise ValueError("Expected a validation-only checkpoint review")
+    if not review["environment"]["isolated_virtual_environment"] or not review["environment"]["torch_loaded_from_virtual_environment"]:
+        raise ValueError("Independent review did not use the documented isolated environment")
+    reviewed_loss = review["measured_validation_log_loss"]
+    if not math.isfinite(reviewed_loss) or not math.isclose(reviewed_loss, selected_cnn["validation_log_loss"], rel_tol=0, abs_tol=1e-5):
+        raise ValueError("Independent CNN score does not reproduce the selected loss")
     for key in ["training_rows", "validation_rows"]:
         if selected_cnn[key] != baseline[key]:
             raise ValueError(f"Selected CNN differs on {key}")
@@ -106,7 +125,7 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
     gru_loss = selected_gru["validation_log_loss"]
     cnn_loss = selected_cnn["validation_log_loss"]
     result = {
-        "status": "draft_pending_cnn_reproducibility_checks_and_team_decision",
+        "status": "draft_pending_cnn_merge_and_team_decision",
         "metric": "multiclass validation log loss, lower is better",
         "validation_rows": baseline["validation_rows"],
         "training_histories": len(baseline["training_sequence_ids"]),
@@ -120,6 +139,13 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
         "cnn_relative_log_loss_reduction_vs_gru_percent": 100 * (gru_loss - cnn_loss) / gru_loss,
         "cnn_selected_epoch": selection["checkpoint"]["epoch"],
         "cnn_author_checkpoint_verification_loss": selection["checkpoint"]["verified_validation_log_loss"],
+        "cnn_independent_checkpoint_review": {
+            "passed": True, "source_file": "cnn_checkpoint_review.json",
+            "measured_validation_log_loss": reviewed_loss,
+            "absolute_difference": abs(reviewed_loss - selected_cnn["validation_log_loss"]),
+            "validation_examples": review["validation_examples"],
+            "device": review["device"], "fresh_environment_verified": True,
+        },
         "cnn_selected_experiment_seconds": selected_cnn["experiment_seconds"],
         "checks": {
             "data_fingerprints_match_where_recorded": True,
@@ -135,10 +161,10 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
             "GRU runtime is not recorded. The table cannot establish which deep model is faster.",
             "Logistic models include sensor/context fields, while the temporal models use event identities only.",
             "The CNN-GRU score gap comes from one validation split and seed, with unequal tuning budgets. No significance or architecture-only superiority claim is made.",
-            "The CNN checkpoint verification reported by its author is distinct from the pending fresh-environment reproduction check.",
+            "The independent fresh-environment CPU checkpoint review passed. Team agreement and final-training decisions remain pending.",
         ],
         "before_final_selection": [
-            "Complete and merge PR #6 with the shared PyTorch dependency and checkpoint reproduction evidence.",
+            "Review and merge Member 3's PR #6. The shared PyTorch setup and independent verification are already supplied by merged PR #8.",
             "Refresh this comparison if recorded model results change.",
             "Obtain team agreement and record the frozen model configuration and final-training procedure.",
             "Evaluate the agreed final model on the test set after freezing choices.",

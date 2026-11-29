@@ -1,5 +1,5 @@
 {
-  "status": "draft_pending_cnn_reproducibility_checks_and_team_decision",
+  "status": "draft_pending_cnn_merge_and_team_decision",
   "metric": "multiclass validation log loss, lower is better",
   "validation_rows": 240841,
   "training_histories": 5200,
@@ -26,7 +26,8 @@
     "gru_result.json": "8b15f43604fb28ef8e96f88e7690c7222e192c128f0d902bb675a8e9889f9997",
     "cnn_result.json": "42186bb3533a0bba8210898d64d6b26db77abadc58dc100c5ba58a329c2a558b",
     "cnn_data_contract.json": "4a9b5e156eca152a04a5b7f8d7205ed81bf333789d2e4f72fa4f6cb674a2ebd7",
-    "shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32"
+    "shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32",
+    "cnn_checkpoint_review.json": "eccfbdf18e2757165907168ea4fc74e59effae4e54d12a5b852d11c451ac9b64"
   },
   "models": [
     {
@@ -133,6 +134,15 @@
   "cnn_relative_log_loss_reduction_vs_gru_percent": 0.5456276601354608,
   "cnn_selected_epoch": 6,
   "cnn_author_checkpoint_verification_loss": 1.5464488880922003,
+  "cnn_independent_checkpoint_review": {
+    "passed": true,
+    "source_file": "cnn_checkpoint_review.json",
+    "measured_validation_log_loss": 1.5464488886608527,
+    "absolute_difference": 5.686524584547215e-10,
+    "validation_examples": 240841,
+    "device": "cpu",
+    "fresh_environment_verified": true
+  },
   "cnn_selected_experiment_seconds": 248.3990571660106,
   "checks": {
     "data_fingerprints_match_where_recorded": true,
@@ -148,10 +158,10 @@
     "GRU runtime is not recorded. The table cannot establish which deep model is faster.",
     "Logistic models include sensor/context fields, while the temporal models use event identities only.",
     "The CNN-GRU score gap comes from one validation split and seed, with unequal tuning budgets. No significance or architecture-only superiority claim is made.",
-    "The CNN checkpoint verification reported by its author is distinct from the pending fresh-environment reproduction check."
+    "The independent fresh-environment CPU checkpoint review passed. Team agreement and final-training decisions remain pending."
   ],
   "before_final_selection": [
-    "Complete and merge PR #6 with the shared PyTorch dependency and checkpoint reproduction evidence.",
+    "Review and merge Member 3's PR #6. The shared PyTorch setup and independent verification are already supplied by merged PR #8.",
     "Refresh this comparison if recorded model results change.",
     "Obtain team agreement and record the frozen model configuration and final-training procedure.",
     "Evaluate the agreed final model on the test set after freezing choices."

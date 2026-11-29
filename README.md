@@ -140,9 +140,43 @@ For the oral exam, explain the following steps.
 5. Describe the largest overproduced and underproduced events using percentage-point differences.
 6. Explain that this diagnostic measures marginal frequencies. Member 3's event-ordering and diversity analyses are needed to assess other aspects of generation quality.
 
+## PyTorch setup and independent CNN review
+
+The shared environment includes `torch==2.15.0`, matching the version used for the team's deep models. Install the committed environment with `uv sync --locked`. The existing Matplotlib dependency and all previously locked package versions are retained.
+
+This setup and review contribution is separate from Member 3's CNN contribution in PR #6. The review used the selected CNN files from commit `0891a89e0148e3b1ea73e23ffbf9d4953db47ec0`.
+
+### Reproduce the checkpoint review
+
+With the CNN notebook, result/contract JSON files, and selected checkpoint supplied by PR #6 available in the working copy, run the following commands.
+
+```sh
+uv sync --locked
+uv run --locked python verify_cnn_checkpoint.py
+```
+
+Before PR #6 is merged, obtain those CNN files from that contribution. This setup contribution leaves the model files and weights with their original author.
+
+The verifier reads only the `CausalCNN` class definition from the notebook and loads the selected weights on CPU using `weights_only=True`. It checks checkpoint integrity, data/split compatibility, targets, class order, probability validity, and complete validation coverage. It compares PyTorch cross-entropy with a separate scikit-learn Log Loss calculation and checks that model parameters stay unchanged.
+
+### Measured fresh-environment result
+
+A newly created Python 3.12.2 virtual environment was installed from the updated lockfile, with system site packages disabled and PyTorch loaded from that environment.
+
+| Check | Result |
+| --- | --- |
+| Validation examples | 240,841 |
+| Original recorded Log Loss on Apple MPS | 1.5464488880922003 |
+| Independent CPU Log Loss | 1.5464488886608527 |
+| Absolute difference | 5.6865e-10 |
+| Predefined absolute tolerance | 1e-5 |
+| Outcome | Passed |
+
+Evidence and source/lockfile fingerprints are recorded in `results/cnn_checkpoint_review.json`. The tolerance allows small CPU-versus-MPS numerical differences. The evaluation used the saved weights. Model training and test evaluation remain separate steps.
+
 ## Draft model comparison and provisional recommendation
 
-This comparison brings together Member 1's classical experiments, Member 2's GRU results, and Member 3's saved CNN results. It is a draft pending PR #6's environment/checkpoint reproduction checks and team agreement. The CNN source snapshot used here is commit `0891a89e0148e3b1ea73e23ffbf9d4953db47ec0` on `member3-cnn`.
+This comparison brings together Member 1's classical experiments, Member 2's GRU results, and Member 3's saved CNN results. PR #8 has supplied the shared PyTorch setup and a successful independent fresh-environment checkpoint review. The comparison remains a draft pending PR #6's merge and team agreement. The reviewed CNN result files are unchanged at PR #6 commit `52d3daf31c5c871ca0eed52d71d06d1eb0ca693b`.
 
 | Model | Validation log loss | Observed context | Training budget | Recorded time |
 | --- | --- | --- | --- | --- |
@@ -153,7 +187,7 @@ This comparison brings together Member 1's classical experiments, Member 2's GRU
 
 These four rows represent three model families. The two logistic rows share the same modeling approach. Lower multiclass log loss means more probability was assigned to the true next events on average. All reported evaluations cover 240,841 labeled validation rows. The CNN split-contract hashes match the exact baseline training and validation history assignments, and all recorded class orders agree. The GRU notebook uses the shared loader, although its result JSON does not store explicit sequence IDs.
 
-**Provisional recommendation.** The selected CNN has the lowest recorded validation log loss. Its loss is 0.008484 lower than the selected GRU, about a 0.546% relative reduction. Recommend it as the candidate final predictive model, subject to fresh-environment checkpoint reproduction and the team's review. This comparison itself does not freeze model choices or perform test evaluation.
+**Provisional recommendation.** The selected CNN has the lowest recorded validation log loss. Its loss is 0.008484 lower than the selected GRU, about a 0.546% relative reduction. Recommend it as the candidate final predictive model, subject to PR #6's merge and the team's review. Independent CPU checkpoint reproduction has passed, measuring 1.5464488886608527 against the recorded 1.5464488880922003 across all 240,841 validation examples. The difference is 5.6865e-10. This comparison itself does not freeze model choices or perform test evaluation.
 
 Important differences to explain in the report and presentation follow.
 
@@ -171,9 +205,9 @@ uv run --locked python summarize_models.py
 
 Before PR #6 is merged, run the command in a working copy that also contains those two CNN metadata files from the source snapshot above. They are supplied by Member 3's PR. This comparison PR adds no duplicate CNN records or weights. Building this table requires JSON records only and does not train models or load checkpoints.
 
-The table is saved in `results/model_comparison.csv`. The full settings, source-file fingerprints, compatibility checks, timing definitions, caveats, and pending selection steps are saved in `results/model_comparison.json`. If Member 3 changes the CNN results, regenerate this comparison and review the recommendation again.
+The table is saved in `results/model_comparison.csv`. The full settings, source-file fingerprints, independent-checkpoint evidence, compatibility checks, timing definitions, caveats, and pending selection steps are saved in `results/model_comparison.json`. If Member 3 changes the CNN results, regenerate this comparison and review the recommendation again.
 
-Before the final evaluation, complete the CNN dependency/checkpoint check, merge the model contribution, agree on the selected model and final-training procedure, and record the frozen settings. Then evaluate on the common test set. Explain this validation-based decision process in the report and presentation.
+The shared dependency setup and independent checkpoint check are complete in PR #8. Before the final evaluation, merge the CNN contribution, agree on the selected model and final-training procedure, and record the frozen settings. Then evaluate on the common test set. Explain this validation-based decision process in the report and presentation.
 
 ## Confirmed course checklist
 
