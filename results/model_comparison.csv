@@ -1,0 +1,5 @@
+model,validation_log_loss,inputs,context_events,training_budget,recorded_seconds,timing_scope,device
+Original logistic regression,1.7907218431200782,"Current event, categorical context, and sensor readings",1,"lbfgs, max_iter=400",12.316146832999948,Preprocessing and model fit,CPU
+Logistic regression with recent counts,1.6726053340956326,Original inputs plus 14 latest-10 event counts,10,"lbfgs, max_iter=400",12.883188625000003,"Preprocessing and model fit, excluding count construction",CPU
+GRU,1.5549330328158266,Event identities only,32,2 epochs,,Runtime absent from saved GRU record,cpu
+Causal temporal CNN,1.5464488880922003,Event identities only,32,6 epochs,234.6648186239181,"Training epochs only, excluding validation and checkpoint checks",mps

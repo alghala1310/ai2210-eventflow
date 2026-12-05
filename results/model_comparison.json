@@ -1,0 +1,185 @@
+{
+  "status": "final_pipeline_complete_pending_review",
+  "metric": "multiclass validation log loss, lower is better",
+  "validation_rows": 240841,
+  "training_histories": 5200,
+  "validation_histories": 1300,
+  "class_order": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "source_sha256": {
+    "baseline_result.json": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+    "recent_10_counts_result.json": "6787a6a7469e76450ecc9dcc4a565971527279ba5bf7b35966211350d69a71e7",
+    "gru_result.json": "8b15f43604fb28ef8e96f88e7690c7222e192c128f0d902bb675a8e9889f9997",
+    "cnn_result.json": "42186bb3533a0bba8210898d64d6b26db77abadc58dc100c5ba58a329c2a558b",
+    "cnn_data_contract.json": "4a9b5e156eca152a04a5b7f8d7205ed81bf333789d2e4f72fa4f6cb674a2ebd7",
+    "shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32",
+    "cnn_checkpoint_review.json": "eccfbdf18e2757165907168ea4fc74e59effae4e54d12a5b852d11c451ac9b64",
+    "final_cnn_selection.json": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+    "final_cnn/test_result.json": "45e7f94abeb1dee1413f40db9cdad1c0bd2a84d621303118bbed7e4c8836401a",
+    "final_cnn/training_result.json": "2aa44b35096a709e7a2dbfbab22a6c13a0fe6bc241f22c9f646255f0d2c8201a"
+  },
+  "models": [
+    {
+      "model": "Original logistic regression",
+      "approach": "logistic regression",
+      "validation_log_loss": 1.7907218431200782,
+      "inputs": "Current event, categorical context, and sensor readings",
+      "context_events": 1,
+      "training_budget": "lbfgs, max_iter=400",
+      "recorded_seconds": 12.316146832999948,
+      "timing_scope": "Preprocessing and model fit",
+      "device": "CPU",
+      "configuration": {
+        "max_iter": 400,
+        "C": 1.0,
+        "solver": "lbfgs"
+      },
+      "source_file": "baseline_result.json",
+      "selection_rule": "Supplied fixed baseline"
+    },
+    {
+      "model": "Logistic regression with recent counts",
+      "approach": "logistic regression",
+      "validation_log_loss": 1.6726053340956326,
+      "inputs": "Original inputs plus 14 latest-10 event counts",
+      "context_events": 10,
+      "training_budget": "lbfgs, max_iter=400",
+      "recorded_seconds": 12.883188625000003,
+      "timing_scope": "Preprocessing and model fit, excluding count construction",
+      "device": "CPU",
+      "configuration": {
+        "max_iter": 400,
+        "C": 1.0,
+        "solver": "lbfgs"
+      },
+      "source_file": "recent_10_counts_result.json",
+      "selection_rule": "One fixed count window, compared against baseline"
+    },
+    {
+      "model": "GRU",
+      "approach": "GRU",
+      "validation_log_loss": 1.5549330328158266,
+      "inputs": "Event identities only",
+      "context_events": 32,
+      "training_budget": "2 epochs",
+      "recorded_seconds": null,
+      "timing_scope": "Runtime absent from saved GRU record",
+      "device": "cpu",
+      "configuration": {
+        "seed": 2210,
+        "epochs": 2,
+        "batch_size": 256,
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "embedding_size": 16,
+        "layers": 1,
+        "device": "cpu",
+        "context": 32,
+        "hidden_size": 64,
+        "validation_examples": 240841,
+        "validation_log_loss": 1.5549330328158266
+      },
+      "source_file": "gru_result.json",
+      "selection_rule": "Best of two hidden sizes after two epochs"
+    },
+    {
+      "model": "Causal temporal CNN",
+      "approach": "causal temporal CNN",
+      "validation_log_loss": 1.5464488880922003,
+      "inputs": "Event identities only",
+      "context_events": 32,
+      "training_budget": "6 epochs",
+      "recorded_seconds": 234.6648186239181,
+      "timing_scope": "Training epochs only, excluding validation and checkpoint checks",
+      "device": "mps",
+      "configuration": {
+        "context_length": 32,
+        "embedding_dim": 16,
+        "channels": 64,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8,
+          16
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "epochs": 6,
+        "seed": 2210,
+        "num_workers": 0,
+        "optimizer": "Adam",
+        "loss": "cross_entropy",
+        "input": "event_identity_only"
+      },
+      "source_file": "cnn_result.json",
+      "selection_rule": "Minimum validation Log Loss across both full-context six-epoch runs; ties favor first run then earliest epoch."
+    }
+  ],
+  "lowest_recorded_validation_model": "Causal temporal CNN",
+  "cnn_log_loss_reduction_vs_gru": 0.008484144723626352,
+  "cnn_relative_log_loss_reduction_vs_gru_percent": 0.5456276601354608,
+  "cnn_selected_epoch": 6,
+  "cnn_author_checkpoint_verification_loss": 1.5464488880922003,
+  "cnn_independent_checkpoint_review": {
+    "passed": true,
+    "source_file": "cnn_checkpoint_review.json",
+    "measured_validation_log_loss": 1.5464488886608527,
+    "absolute_difference": 5.686524584547215e-10,
+    "validation_examples": 240841,
+    "device": "cpu",
+    "fresh_environment_verified": true
+  },
+  "cnn_selected_experiment_seconds": 248.3990571660106,
+  "checks": {
+    "data_fingerprints_match_where_recorded": true,
+    "cnn_sequence_membership_matches_baseline_contract": true,
+    "class_orders_match": true,
+    "validation_example_counts_match": true,
+    "gru_split_membership_evidence": "Reviewed notebook uses shared load_eventflow/EventWindows. Exact history IDs are absent from the GRU result JSON."
+  },
+  "caveats": [
+    "Four table rows represent three model families. Two rows are versions of logistic regression.",
+    "CNN has 6 training epochs, while GRU has 2. Their checkpoint-selection procedures also differ.",
+    "CNN device is mps, while GRU device is cpu. Timing comparisons depend on the recorded hardware and measurement scopes.",
+    "GRU runtime is not recorded. The table cannot establish which deep model is faster.",
+    "Logistic models include sensor/context fields, while the temporal models use event identities only.",
+    "The CNN-GRU score gap comes from one validation split and seed, with unequal tuning budgets. No significance or architecture-only superiority claim is made.",
+    "The independent fresh-environment CPU checkpoint review passed. Final settings were frozen before test evaluation."
+  ],
+  "before_final_selection": [],
+  "test_evaluation_performed_by_comparison": false,
+  "validation_recommendation": "Causal temporal CNN",
+  "frozen_final_model": "causal_temporal_cnn",
+  "final_test_evaluation": {
+    "test_log_loss": 1.5021618140505846,
+    "test_histories": 900,
+    "training_histories": 6500,
+    "training_examples": 1197463,
+    "training_device": "mps",
+    "training_seconds": 191.98359124999843,
+    "source_file": "final_cnn/test_result.json",
+    "selection_sha256": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+    "interpretation": "Final refit on all training histories, scored once per held-out test history. Keep separate from validation table."
+  },
+  "remaining_review_steps": [
+    "Review the frozen procedure and measured results",
+    "Review and merge PR #7",
+    "Complete report and presentation"
+  ]
+}
