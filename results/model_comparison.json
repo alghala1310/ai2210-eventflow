@@ -1,5 +1,5 @@
 {
-  "status": "draft_pending_cnn_merge_and_team_decision",
+  "status": "final_pipeline_complete_pending_review",
   "metric": "multiclass validation log loss, lower is better",
   "validation_rows": 240841,
   "training_histories": 5200,
@@ -27,7 +27,10 @@
     "cnn_result.json": "42186bb3533a0bba8210898d64d6b26db77abadc58dc100c5ba58a329c2a558b",
     "cnn_data_contract.json": "4a9b5e156eca152a04a5b7f8d7205ed81bf333789d2e4f72fa4f6cb674a2ebd7",
     "shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32",
-    "cnn_checkpoint_review.json": "eccfbdf18e2757165907168ea4fc74e59effae4e54d12a5b852d11c451ac9b64"
+    "cnn_checkpoint_review.json": "eccfbdf18e2757165907168ea4fc74e59effae4e54d12a5b852d11c451ac9b64",
+    "final_cnn_selection.json": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+    "final_cnn/test_result.json": "45e7f94abeb1dee1413f40db9cdad1c0bd2a84d621303118bbed7e4c8836401a",
+    "final_cnn/training_result.json": "2aa44b35096a709e7a2dbfbab22a6c13a0fe6bc241f22c9f646255f0d2c8201a"
   },
   "models": [
     {
@@ -129,7 +132,6 @@
     }
   ],
   "lowest_recorded_validation_model": "Causal temporal CNN",
-  "provisional_recommendation": "Causal temporal CNN",
   "cnn_log_loss_reduction_vs_gru": 0.008484144723626352,
   "cnn_relative_log_loss_reduction_vs_gru_percent": 0.5456276601354608,
   "cnn_selected_epoch": 6,
@@ -158,13 +160,26 @@
     "GRU runtime is not recorded. The table cannot establish which deep model is faster.",
     "Logistic models include sensor/context fields, while the temporal models use event identities only.",
     "The CNN-GRU score gap comes from one validation split and seed, with unequal tuning budgets. No significance or architecture-only superiority claim is made.",
-    "The independent fresh-environment CPU checkpoint review passed. Team agreement and final-training decisions remain pending."
+    "The independent fresh-environment CPU checkpoint review passed. Final settings were frozen before test evaluation."
   ],
-  "before_final_selection": [
-    "Review and merge Member 3's PR #6. The shared PyTorch setup and independent verification are already supplied by merged PR #8.",
-    "Refresh this comparison if recorded model results change.",
-    "Obtain team agreement and record the frozen model configuration and final-training procedure.",
-    "Evaluate the agreed final model on the test set after freezing choices."
-  ],
-  "test_evaluation_performed_by_comparison": false
+  "before_final_selection": [],
+  "test_evaluation_performed_by_comparison": false,
+  "validation_recommendation": "Causal temporal CNN",
+  "frozen_final_model": "causal_temporal_cnn",
+  "final_test_evaluation": {
+    "test_log_loss": 1.5021618140505846,
+    "test_histories": 900,
+    "training_histories": 6500,
+    "training_examples": 1197463,
+    "training_device": "mps",
+    "training_seconds": 191.98359124999843,
+    "source_file": "final_cnn/test_result.json",
+    "selection_sha256": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+    "interpretation": "Final refit on all training histories, scored once per held-out test history. Keep separate from validation table."
+  },
+  "remaining_review_steps": [
+    "Review the frozen procedure and measured results",
+    "Review and merge PR #7",
+    "Complete report and presentation"
+  ]
 }

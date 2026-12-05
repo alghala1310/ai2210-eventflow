@@ -171,6 +171,7 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
         ],
         "test_evaluation_performed_by_comparison": False,
     }
+    result = include_final_run(result, results_dir, selected_cnn, class_names)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     columns = ["model", "validation_log_loss", "inputs", "context_events", "training_budget", "recorded_seconds", "timing_scope", "device"]
@@ -181,13 +182,65 @@ def summarize_models(results_dir: str | Path = "results", output_dir: str | Path
     (output / "model_comparison.json").write_text(json.dumps(result, indent=2) + "\n")
     for row in rows:
         print(f"{row['model']} | validation log loss {row['validation_log_loss']:.6f}")
-    print(f"Provisional recommendation {winner['model']}")
-    print(f"Saved draft comparison in {output}")
+    print(f"Validation recommendation {winner['model']}")
+    if "final_test_evaluation" in result:
+        print(f"Separate final test log loss {result['final_test_evaluation']['test_log_loss']:.10f}")
+    print(f"Saved comparison in {output}")
+    return result
+
+
+def include_final_run(result: dict, results_dir: Path, selected_cnn: dict, class_names: list[str]) -> dict:
+    selection_path = results_dir / "final_cnn_selection.json"
+    if not selection_path.exists():
+        return result
+    plan = json.loads(selection_path.read_text())
+    selection_hash = hashlib.sha256(selection_path.read_bytes()).hexdigest()
+    if plan["configuration"] != selected_cnn["configuration"] or plan["class_order"] != class_names:
+        raise ValueError("Frozen final model differs from the validation-selected CNN")
+    if plan["cnn_record_sha256"] != result["source_sha256"]["cnn_result.json"]:
+        raise ValueError("CNN development record changed after final selection")
+    result["validation_recommendation"] = result.pop("provisional_recommendation")
+    result["frozen_final_model"] = plan["model"]
+    result["caveats"][-1] = "The independent fresh-environment CPU checkpoint review passed. Final settings were frozen before test evaluation."
+    result["source_sha256"]["final_cnn_selection.json"] = selection_hash
+    result["status"] = "selection_frozen_final_run_pending"
+    final_path = results_dir / "final_cnn" / "test_result.json"
+    if not final_path.exists():
+        return result
+    final = json.loads(final_path.read_text())
+    training_path = results_dir / "final_cnn" / "training_result.json"
+    training = json.loads(training_path.read_text())
+    if final["selection_sha256"] != selection_hash or training["selection_sha256"] != selection_hash:
+        raise ValueError("Final results refer to a different frozen decision")
+    if final["configuration"] != plan["configuration"] or final["class_order"] != class_names:
+        raise ValueError("Final test result has different model settings")
+    for filename, key in [("model.pt", "checkpoint_sha256"), ("test_probabilities.csv", "predictions_sha256")]:
+        digest = hashlib.sha256((results_dir / "final_cnn" / filename).read_bytes()).hexdigest()
+        if digest != final[key]:
+            raise ValueError(f"Final {filename} changed after scoring")
+    if len(training["epochs"]) != plan["configuration"]["epochs"] or training["training_histories"] != 6500:
+        raise ValueError("Final training did not follow the frozen full-data procedure")
+    if any(epoch["training_examples"] != plan["training_examples"] for epoch in training["epochs"]):
+        raise ValueError("Final training omitted supervised examples")
+    if final["status"] != "complete" or final["test_histories"] != 900 or not math.isfinite(final["test_log_loss"]):
+        raise ValueError("Final evaluation is incomplete or invalid")
+    result["status"] = "final_pipeline_complete_pending_review"
+    result["final_test_evaluation"] = {
+        "test_log_loss": final["test_log_loss"], "test_histories": final["test_histories"],
+        "training_histories": training["training_histories"], "training_examples": training["training_examples"],
+        "training_device": training["device"], "training_seconds": training["training_seconds"],
+        "source_file": "final_cnn/test_result.json", "selection_sha256": selection_hash,
+        "interpretation": "Final refit on all training histories, scored once per held-out test history. Keep separate from validation table.",
+    }
+    for path in [final_path, training_path]:
+        result["source_sha256"][str(path.relative_to(results_dir))] = hashlib.sha256(path.read_bytes()).hexdigest()
+    result["before_final_selection"] = []
+    result["remaining_review_steps"] = ["Review the frozen procedure and measured results", "Review and merge PR #7", "Complete report and presentation"]
     return result
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Assemble a draft comparison from recorded model results")
+    parser = argparse.ArgumentParser(description="Assemble the model comparison and separate final evaluation from recorded results")
     parser.add_argument("--results-dir", default="results")
     parser.add_argument("--output-dir", default="results")
     args = parser.parse_args()

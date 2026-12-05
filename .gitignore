@@ -4,3 +4,7 @@
 __pycache__/
 data/
 eventflow_*.csv
+.DS_Store
+results/cnn_reproduction/
+results/final_cnn/pipeline.lock
+results/final_cnn_reproduction/

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "training_performed": false,
+  "device": "cpu",
+  "test_histories": 900,
+  "absolute_tolerance": 1e-05,
+  "manual_test_log_loss": 1.5021618140505846,
+  "cpu_replay_test_log_loss": 1.5021618166626167,
+  "maximum_probability_difference": 4.134003969147315e-07,
+  "absolute_log_loss_difference": 2.6120321461320373e-09,
+  "recorded_chronology_verified": true,
+  "full_training_coverage_verified": true,
+  "accepted_artifacts_unchanged": true,
+  "fresh_environment_claimed": false,
+  "checkpoint_sha256": "1d2ac8313f0d5a170d4d37f01dbe2f3837029df11104c60238466d719f4ae73f",
+  "selection_sha256": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+  "verifier_sha256": "228421c4e3d1023850e208acce161249d8ae6e7b23e587571498240fbafed9da",
+  "label_use": "Post-training verification of the fixed final evaluation only"
+}

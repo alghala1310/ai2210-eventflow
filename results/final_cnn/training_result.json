@@ -1,0 +1,74 @@
+{
+  "training_from_scratch": true,
+  "selection_sha256": "76faf0f1327862e6bc71ca097d8ef0c7a149bd0c95401b99d65f8a5d5510d1a8",
+  "configuration": {
+    "context_length": 32,
+    "embedding_dim": 16,
+    "channels": 64,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "epochs": 6,
+    "seed": 2210,
+    "num_workers": 0,
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "input": "event_identity_only"
+  },
+  "training_histories": 6500,
+  "training_examples": 1197463,
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_log_loss": 1.6334371720424294,
+      "training_examples": 1197463,
+      "seconds": 20.739721207999537
+    },
+    {
+      "epoch": 2,
+      "training_log_loss": 1.566529978418414,
+      "training_examples": 1197463,
+      "seconds": 20.18276312499802
+    },
+    {
+      "epoch": 3,
+      "training_log_loss": 1.5510336388756267,
+      "training_examples": 1197463,
+      "seconds": 19.931279082997207
+    },
+    {
+      "epoch": 4,
+      "training_log_loss": 1.5428530624529089,
+      "training_examples": 1197463,
+      "seconds": 20.537477832996956
+    },
+    {
+      "epoch": 5,
+      "training_log_loss": 1.5368289656773466,
+      "training_examples": 1197463,
+      "seconds": 33.94223658400006
+    },
+    {
+      "epoch": 6,
+      "training_log_loss": 1.5321082568456803,
+      "training_examples": 1197463,
+      "seconds": 76.63739833399814
+    }
+  ],
+  "training_seconds": 191.98359124999843,
+  "device": "mps",
+  "cpu_threads": 4,
+  "torch_version": "2.15.0",
+  "checkpoint_sha256": "1d2ac8313f0d5a170d4d37f01dbe2f3837029df11104c60238466d719f4ae73f",
+  "initial_parameter_sha256": "5f7341fcd070bc3c3fa492ad625b4bf631162cc2662ab1ddaa9d7708bc6934dd",
+  "final_parameter_sha256": "84f12b77bc6f3ace0635310ae76921e37a9e5a01cd698e897715499a8273eb05",
+  "test_labels_accessed": false,
+  "completed_at_utc": "2026-12-05T07:55:16.888851+00:00"
+}
