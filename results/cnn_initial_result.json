@@ -1,0 +1,145 @@
+{
+  "model": "initial_causal_temporal_cnn",
+  "configuration": {
+    "context_length": 32,
+    "embedding_dim": 16,
+    "channels": 32,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "epochs": 2,
+    "seed": 2210,
+    "num_workers": 0,
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "input": "event_identity_only"
+  },
+  "random_state": 2210,
+  "class_names": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "padding_token_id": 0,
+  "receptive_field": 63,
+  "parameter_count": 14686,
+  "training_rows": 956622,
+  "validation_rows": 240841,
+  "training_histories": 5200,
+  "validation_histories": 1300,
+  "validation_unit": "all labeled rows of held-out histories",
+  "validation_log_loss": 1.5900915835537364,
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_loss": 1.6717229801812885,
+      "validation_log_loss": 1.616377477327917,
+      "training_examples": 956622,
+      "validation_examples": 240841,
+      "training_seconds": 25.9225572499563,
+      "validation_seconds": 2.150792000000365
+    },
+    {
+      "epoch": 2,
+      "training_loss": 1.5989525393425572,
+      "validation_log_loss": 1.5900915835537364,
+      "training_examples": 956622,
+      "validation_examples": 240841,
+      "training_seconds": 27.115101833012886,
+      "validation_seconds": 2.1322466250276193
+    }
+  ],
+  "device": "mps",
+  "device_probes": {
+    "cpu": {
+      "initial_loss": 2.680983066558838,
+      "final_loss": 2.1901750564575195,
+      "timed_steps": 20,
+      "seconds": 1.479554499965161,
+      "sanity": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ]
+      }
+    },
+    "mps": {
+      "initial_loss": 2.680982828140259,
+      "final_loss": 2.1901750564575195,
+      "timed_steps": 20,
+      "seconds": 0.09744912502355874,
+      "sanity": {
+        "causality": "passed",
+        "padding_and_last_valid": "passed",
+        "output_shape": [
+          3,
+          14
+        ]
+      }
+    }
+  },
+  "fallback_reason": null,
+  "sanity_checks": {
+    "cpu": {
+      "causality": "passed",
+      "padding_and_last_valid": "passed",
+      "output_shape": [
+        3,
+        14
+      ]
+    },
+    "trained_model": {
+      "causality": "passed",
+      "padding_and_last_valid": "passed",
+      "output_shape": [
+        3,
+        14
+      ]
+    }
+  },
+  "training_seconds": 53.037659082969185,
+  "experiment_seconds": 57.32176904199878,
+  "started_at_utc": "2026-11-27T06:21:28.348228+00:00",
+  "final_test_enabled": false,
+  "test_labels_accessed": false,
+  "split_source": "results/baseline_result.json",
+  "source_sha256": {
+    "eventflow_data.py": "13cbb8c312d193514d1271898bb608380a057301718592b7b69a120042f2bb16",
+    "results/baseline_result.json": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673",
+    "results/shared_data_check.json": "4731d049bc89d76d4ec9684ae0208c62375921ae1795cc673b367caf5e832d32"
+  },
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "versions": {
+    "python": "3.12.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2"
+  },
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "cpu_threads": 4,
+  "ai_assistance": "OpenAI Codex assisted implementation, checks, execution and explanations; member must verify LMS disclosure requirements."
+}

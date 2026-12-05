@@ -1,0 +1,28 @@
+{
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "class_names": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "training_rows": 956622,
+  "validation_rows": 240841,
+  "training_sequence_ids_sha256": "656053e1aaa55b9968071b09dcaf3b73a0a946b8c5b97896af2f2404a849585e",
+  "validation_sequence_ids_sha256": "cef9c0763032dddb10f82cf553b8dd368a5901b2f3847700b7f1926231e5c4c5",
+  "split_hash_definition": "SHA-256 of UTF-8 JSON sorted sequence IDs, separators=(comma,colon).",
+  "note": "Original CNN data and split contract; source-code/file-format hashes are provenance, not compatibility requirements."
+}

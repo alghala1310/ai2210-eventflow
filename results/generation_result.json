@@ -1,0 +1,6174 @@
+{
+  "model": "Maha's selected GRU saved continuations (not CNN)",
+  "source": "results/gru_result.json",
+  "selected_gru": {
+    "context": 32,
+    "hidden_size": 64,
+    "validation_examples": 240841,
+    "validation_log_loss": 1.5549330328158266
+  },
+  "sampling_metadata": {
+    "seed": 2211,
+    "prefixes": 20,
+    "samples_per_prefix": 5,
+    "steps": 10
+  },
+  "verification": {
+    "prefixes": 20,
+    "real_continuations": 20,
+    "generated_continuations": 100,
+    "samples_per_prefix": 5,
+    "continuation_length": 10,
+    "observed_context_length": 32,
+    "real_events": 200,
+    "generated_events": 1000,
+    "class_order": [
+      "COMPONENT_REPLACED",
+      "CONTROL_ALERT",
+      "COOLING_ACTIVATED",
+      "COOLING_FAULT",
+      "EMERGENCY_STOP",
+      "LOAD_DECREASE",
+      "LOAD_INCREASE",
+      "MAINTENANCE_CHECK",
+      "PRESSURE_WARNING",
+      "RECOVERY",
+      "ROUTINE_CHECK",
+      "SENSOR_RESET",
+      "TEMP_WARNING",
+      "VIBRATION_WARNING"
+    ],
+    "observed_event_classes": {
+      "real": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ],
+      "generated": [
+        "COMPONENT_REPLACED",
+        "CONTROL_ALERT",
+        "COOLING_ACTIVATED",
+        "COOLING_FAULT",
+        "EMERGENCY_STOP",
+        "LOAD_DECREASE",
+        "LOAD_INCREASE",
+        "MAINTENANCE_CHECK",
+        "PRESSURE_WARNING",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "SENSOR_RESET",
+        "TEMP_WARNING",
+        "VIBRATION_WARNING"
+      ]
+    },
+    "saved_contexts_and_futures_match_validation": true,
+    "prefix_selection_seed_reproduced": true,
+    "sanity_checks": "passed"
+  },
+  "marginal_analysis_audit": "Reviewed README, GRU notebook/result and repository searches: training event-frequency EDA exists, but no generated-vs-real marginal JSD; computed here.",
+  "definitions": {
+    "js": "JSD(P,Q) = [KL2(P||M)+KL2(Q||M)]/2, M=(P+Q)/2; base-2 bits, range 0..1. scipy jensenshannon returns sqrt(JSD), so its result is squared. No smoothing.",
+    "ngrams": "Pooled joint n-gram frequency distributions over union support; not conditional transition rows. Only within-future n-grams; no prefix edge or unrelated boundary. Equal lengths and five samples each give equal prefix weights.",
+    "unique_ratio": "Distinct observed n-gram types / total n-gram occurrences (pooled distinct-n); sample-size sensitive.",
+    "duplicates": "(N - number of unique complete continuations)/N: excess-copy rate, not fraction belonging to duplicate groups. Equality compares event sequences, regardless of prefix.",
+    "within_prefix": "Five generated sequences per prefix; real rate is null because one observed future cannot estimate within-prefix diversity.",
+    "matching": "1000 draws with NumPy default_rng seed 2210; one of five saved samples uniformly chosen per prefix, giving 20 sequences/200 events per draw. Samples may recur across draws. No new generation.",
+    "intervals": "5th/95th percentiles describe saved-sample selection variation ONLY, not confidence intervals or independent replications.",
+    "repetition": "Adjacent repeat rate: identical neighboring events / all within-future pairs. Longest run: largest consecutive identical-event block, averaged over futures."
+  },
+  "full_sample_divergences": {
+    "1gram_js_divergence_bits": 0.024206968485915147,
+    "2gram_js_divergence_bits": 0.22793369509932127,
+    "3gram_js_divergence_bits": 0.5195254105372183
+  },
+  "real_diversity": {
+    "sequences": 20,
+    "duplicate_sequence_rate": 0.0,
+    "unique_2gram_count": 69,
+    "total_2grams": 180,
+    "unique_2gram_ratio": 0.38333333333333336,
+    "unique_3gram_count": 103,
+    "total_3grams": 160,
+    "unique_3gram_ratio": 0.64375,
+    "adjacent_repeat_rate": 0.35555555555555557,
+    "mean_longest_identical_run": 3.55
+  },
+  "generated_diversity": {
+    "sequences": 100,
+    "duplicate_sequence_rate": 0.010000000000000009,
+    "unique_2gram_count": 151,
+    "total_2grams": 900,
+    "unique_2gram_ratio": 0.16777777777777778,
+    "unique_3gram_count": 391,
+    "total_3grams": 800,
+    "unique_3gram_ratio": 0.48875,
+    "adjacent_repeat_rate": 0.3511111111111111,
+    "mean_longest_identical_run": 3.47
+  },
+  "matched_size": {
+    "seed": 2210,
+    "repetitions": 1000,
+    "first_draw_sample_indices": [
+      3,
+      3,
+      0,
+      1,
+      3,
+      1,
+      3,
+      2,
+      0,
+      4,
+      2,
+      4,
+      2,
+      4,
+      3,
+      2,
+      0,
+      3,
+      0,
+      1
+    ],
+    "metrics": {
+      "sequences": {
+        "mean": 20.0,
+        "p05": 20.0,
+        "p95": 20.0
+      },
+      "duplicate_sequence_rate": {
+        "mean": 0.0023500000000000023,
+        "p05": 0.0,
+        "p95": 0.0
+      },
+      "unique_2gram_count": {
+        "mean": 76.052,
+        "p05": 67.0,
+        "p95": 85.0
+      },
+      "total_2grams": {
+        "mean": 180.0,
+        "p05": 180.0,
+        "p95": 180.0
+      },
+      "unique_2gram_ratio": {
+        "mean": 0.42251111111111117,
+        "p05": 0.37222222222222223,
+        "p95": 0.4722222222222222
+      },
+      "unique_3gram_count": {
+        "mean": 112.208,
+        "p05": 101.0,
+        "p95": 124.0
+      },
+      "total_3grams": {
+        "mean": 160.0,
+        "p05": 160.0,
+        "p95": 160.0
+      },
+      "unique_3gram_ratio": {
+        "mean": 0.7012999999999999,
+        "p05": 0.63125,
+        "p95": 0.775
+      },
+      "adjacent_repeat_rate": {
+        "mean": 0.3511222222222223,
+        "p05": 0.2833333333333333,
+        "p95": 0.4166666666666667
+      },
+      "mean_longest_identical_run": {
+        "mean": 3.4689,
+        "p05": 2.95,
+        "p95": 4.05
+      },
+      "1gram_js_divergence_bits": {
+        "mean": 0.03522952990605886,
+        "p05": 0.021510747464724422,
+        "p95": 0.04996846597180448
+      },
+      "2gram_js_divergence_bits": {
+        "mean": 0.29856416124303087,
+        "p05": 0.2577460641840429,
+        "p95": 0.34149056865658406
+      },
+      "3gram_js_divergence_bits": {
+        "mean": 0.5923273120057713,
+        "p05": 0.5399328455777778,
+        "p95": 0.6476223314333586
+      }
+    },
+    "fraction_draws_with_duplicates": 0.047
+  },
+  "within_prefix": [
+    {
+      "sequence_id": "TR05033",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 29,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.6444444444444445,
+        "unique_3gram_count": 38,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.95,
+        "adjacent_repeat_rate": 0.17777777777777778,
+        "mean_longest_identical_run": 2.0
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR00245",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 11,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.24444444444444444,
+        "unique_3gram_count": 14,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.35,
+        "adjacent_repeat_rate": 0.6444444444444445,
+        "mean_longest_identical_run": 5.6
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR03685",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 25,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5555555555555556,
+        "unique_3gram_count": 30,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.75,
+        "adjacent_repeat_rate": 0.3333333333333333,
+        "mean_longest_identical_run": 3.4
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR02011",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 22,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.4888888888888889,
+        "unique_3gram_count": 26,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.65,
+        "adjacent_repeat_rate": 0.4444444444444444,
+        "mean_longest_identical_run": 4.6
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04647",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 23,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5111111111111111,
+        "unique_3gram_count": 33,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.825,
+        "adjacent_repeat_rate": 0.3111111111111111,
+        "mean_longest_identical_run": 2.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR03499",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 19,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.4222222222222222,
+        "unique_3gram_count": 22,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.55,
+        "adjacent_repeat_rate": 0.5333333333333333,
+        "mean_longest_identical_run": 5.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR03295",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 33,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.7333333333333333,
+        "unique_3gram_count": 38,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.95,
+        "adjacent_repeat_rate": 0.13333333333333333,
+        "mean_longest_identical_run": 1.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR01545",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 25,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5555555555555556,
+        "unique_3gram_count": 32,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.8,
+        "adjacent_repeat_rate": 0.26666666666666666,
+        "mean_longest_identical_run": 2.6
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04962",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 24,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5333333333333333,
+        "unique_3gram_count": 34,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.85,
+        "adjacent_repeat_rate": 0.26666666666666666,
+        "mean_longest_identical_run": 2.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR01408",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 34,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.7555555555555555,
+        "unique_3gram_count": 39,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.975,
+        "adjacent_repeat_rate": 0.15555555555555556,
+        "mean_longest_identical_run": 1.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04488",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 26,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5777777777777777,
+        "unique_3gram_count": 32,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.8,
+        "adjacent_repeat_rate": 0.2,
+        "mean_longest_identical_run": 2.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR01252",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 20,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.4444444444444444,
+        "unique_3gram_count": 32,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.8,
+        "adjacent_repeat_rate": 0.3333333333333333,
+        "mean_longest_identical_run": 3.0
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04374",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 19,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.4222222222222222,
+        "unique_3gram_count": 21,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.525,
+        "adjacent_repeat_rate": 0.6222222222222222,
+        "mean_longest_identical_run": 5.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR01011",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 27,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.6,
+        "unique_3gram_count": 33,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.825,
+        "adjacent_repeat_rate": 0.2222222222222222,
+        "mean_longest_identical_run": 2.8
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04730",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 27,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.6,
+        "unique_3gram_count": 36,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.9,
+        "adjacent_repeat_rate": 0.26666666666666666,
+        "mean_longest_identical_run": 2.4
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR06169",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 35,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.7777777777777778,
+        "unique_3gram_count": 40,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 1.0,
+        "adjacent_repeat_rate": 0.15555555555555556,
+        "mean_longest_identical_run": 2.0
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR06437",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 23,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5111111111111111,
+        "unique_3gram_count": 33,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.825,
+        "adjacent_repeat_rate": 0.26666666666666666,
+        "mean_longest_identical_run": 2.6
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR04623",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 10,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.2222222222222222,
+        "unique_3gram_count": 13,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.325,
+        "adjacent_repeat_rate": 0.7333333333333333,
+        "mean_longest_identical_run": 6.2
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR05933",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 23,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.5111111111111111,
+        "unique_3gram_count": 29,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.725,
+        "adjacent_repeat_rate": 0.37777777777777777,
+        "mean_longest_identical_run": 3.4
+      },
+      "real_within_prefix_duplicate_rate": null
+    },
+    {
+      "sequence_id": "TR00125",
+      "generated": {
+        "sequences": 5,
+        "duplicate_sequence_rate": 0.0,
+        "unique_2gram_count": 14,
+        "total_2grams": 45,
+        "unique_2gram_ratio": 0.3111111111111111,
+        "unique_3gram_count": 17,
+        "total_3grams": 40,
+        "unique_3gram_ratio": 0.425,
+        "adjacent_repeat_rate": 0.5777777777777777,
+        "mean_longest_identical_run": 5.2
+      },
+      "real_within_prefix_duplicate_rate": null
+    }
+  ],
+  "generated_duplicate_groups": [
+    {
+      "events": [
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY"
+      ],
+      "occurrences": [
+        {
+          "sequence_id": "TR04374",
+          "sample_index_zero_based": 3
+        },
+        {
+          "sequence_id": "TR04623",
+          "sample_index_zero_based": 4
+        }
+      ]
+    }
+  ],
+  "mean_within_prefix_generated_duplicate_rate": 0.0,
+  "marginal_frequencies": [
+    {
+      "event": "COMPONENT_REPLACED",
+      "real_count": 8,
+      "generated_count": 34,
+      "real_fraction": 0.04,
+      "generated_fraction": 0.034
+    },
+    {
+      "event": "CONTROL_ALERT",
+      "real_count": 3,
+      "generated_count": 6,
+      "real_fraction": 0.015,
+      "generated_fraction": 0.006
+    },
+    {
+      "event": "COOLING_ACTIVATED",
+      "real_count": 11,
+      "generated_count": 54,
+      "real_fraction": 0.055,
+      "generated_fraction": 0.054
+    },
+    {
+      "event": "COOLING_FAULT",
+      "real_count": 6,
+      "generated_count": 38,
+      "real_fraction": 0.03,
+      "generated_fraction": 0.038
+    },
+    {
+      "event": "EMERGENCY_STOP",
+      "real_count": 2,
+      "generated_count": 39,
+      "real_fraction": 0.01,
+      "generated_fraction": 0.039
+    },
+    {
+      "event": "LOAD_DECREASE",
+      "real_count": 5,
+      "generated_count": 45,
+      "real_fraction": 0.025,
+      "generated_fraction": 0.045
+    },
+    {
+      "event": "LOAD_INCREASE",
+      "real_count": 11,
+      "generated_count": 53,
+      "real_fraction": 0.055,
+      "generated_fraction": 0.053
+    },
+    {
+      "event": "MAINTENANCE_CHECK",
+      "real_count": 29,
+      "generated_count": 121,
+      "real_fraction": 0.145,
+      "generated_fraction": 0.121
+    },
+    {
+      "event": "PRESSURE_WARNING",
+      "real_count": 3,
+      "generated_count": 27,
+      "real_fraction": 0.015,
+      "generated_fraction": 0.027
+    },
+    {
+      "event": "RECOVERY",
+      "real_count": 73,
+      "generated_count": 327,
+      "real_fraction": 0.365,
+      "generated_fraction": 0.327
+    },
+    {
+      "event": "ROUTINE_CHECK",
+      "real_count": 5,
+      "generated_count": 18,
+      "real_fraction": 0.025,
+      "generated_fraction": 0.018
+    },
+    {
+      "event": "SENSOR_RESET",
+      "real_count": 10,
+      "generated_count": 16,
+      "real_fraction": 0.05,
+      "generated_fraction": 0.016
+    },
+    {
+      "event": "TEMP_WARNING",
+      "real_count": 20,
+      "generated_count": 110,
+      "real_fraction": 0.1,
+      "generated_fraction": 0.11
+    },
+    {
+      "event": "VIBRATION_WARNING",
+      "real_count": 14,
+      "generated_count": 112,
+      "real_fraction": 0.07,
+      "generated_fraction": 0.112
+    }
+  ],
+  "ngram_counts": {
+    "2": [
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 2,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY"
+        ],
+        "real_count": 4,
+        "generated_count": 12
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "RECOVERY"
+        ],
+        "real_count": 3,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 3,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_FAULT"
+        ],
+        "real_count": 1,
+        "generated_count": 12
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 4,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 2,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 11
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 2,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 2,
+        "generated_count": 14
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT"
+        ],
+        "real_count": 4,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 2,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 5,
+        "generated_count": 15
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 18
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 6,
+        "generated_count": 11
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 3,
+        "generated_count": 16
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 4,
+        "generated_count": 10
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 2,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 6,
+        "generated_count": 16
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 48,
+        "generated_count": 213
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET"
+        ],
+        "real_count": 2,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "RECOVERY"
+        ],
+        "real_count": 3,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 5,
+        "generated_count": 12
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 21
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 2,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 4,
+        "generated_count": 32
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 12
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 6,
+        "generated_count": 23
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 11
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 4,
+        "generated_count": 27
+      }
+    ],
+    "3": [
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "COOLING_ACTIVATED",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "LOAD_DECREASE",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "LOAD_INCREASE",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "PRESSURE_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "SENSOR_RESET",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "SENSOR_RESET",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "COMPONENT_REPLACED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "PRESSURE_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "CONTROL_ALERT",
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT",
+          "COOLING_FAULT"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "LOAD_INCREASE",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "ROUTINE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "ROUTINE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "CONTROL_ALERT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_ACTIVATED",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "LOAD_INCREASE",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "RECOVERY",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "COOLING_FAULT",
+          "VIBRATION_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "CONTROL_ALERT",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "COOLING_FAULT",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "PRESSURE_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "RECOVERY",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "RECOVERY",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "SENSOR_RESET",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "SENSOR_RESET",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "TEMP_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "CONTROL_ALERT",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "PRESSURE_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "RECOVERY",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "RECOVERY",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "SENSOR_RESET",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "SENSOR_RESET",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "TEMP_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COMPONENT_REPLACED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 2,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COMPONENT_REPLACED",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "CONTROL_ALERT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "CONTROL_ALERT",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COOLING_ACTIVATED",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "COOLING_FAULT",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_DECREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "LOAD_INCREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "PRESSURE_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "RECOVERY",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "ROUTINE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "SENSOR_RESET",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "TEMP_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 3,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 2,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 10
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "RECOVERY",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 2,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "MAINTENANCE_CHECK",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "PRESSURE_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "RECOVERY",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "SENSOR_RESET",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "TEMP_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COMPONENT_REPLACED",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COMPONENT_REPLACED",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COMPONENT_REPLACED",
+          "RECOVERY"
+        ],
+        "real_count": 4,
+        "generated_count": 7
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COMPONENT_REPLACED",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COOLING_ACTIVATED",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "COOLING_FAULT",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "EMERGENCY_STOP",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_DECREASE",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "RECOVERY"
+        ],
+        "real_count": 2,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 3,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 5,
+        "generated_count": 9
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 33,
+        "generated_count": 144
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "RECOVERY",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "ROUTINE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "SENSOR_RESET",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "TEMP_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 2,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "RECOVERY",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "COMPONENT_REPLACED",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "LOAD_DECREASE",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "RECOVERY",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "RECOVERY",
+          "SENSOR_RESET"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "TEMP_WARNING",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "ROUTINE_CHECK",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "EMERGENCY_STOP",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_DECREASE",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_INCREASE",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_INCREASE",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "RECOVERY",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "RECOVERY",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "ROUTINE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "SENSOR_RESET",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "TEMP_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "SENSOR_RESET",
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 2,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_FAULT",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_FAULT",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "COOLING_FAULT",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_DECREASE",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_DECREASE",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_DECREASE",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_DECREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "LOAD_INCREASE",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "PRESSURE_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "RECOVERY",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "RECOVERY",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "RECOVERY",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "SENSOR_RESET",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "SENSOR_RESET",
+          "RECOVERY"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 2,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 8
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 11
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "TEMP_WARNING",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COMPONENT_REPLACED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COMPONENT_REPLACED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "CONTROL_ALERT",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "COOLING_FAULT",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "EMERGENCY_STOP",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE",
+          "COOLING_FAULT"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_DECREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "COOLING_FAULT"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "LOAD_DECREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 2,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 1,
+        "generated_count": 6
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "PRESSURE_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "RECOVERY",
+          "EMERGENCY_STOP"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "RECOVERY",
+          "RECOVERY"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "RECOVERY",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "ROUTINE_CHECK",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 0
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "ROUTINE_CHECK",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "ROUTINE_CHECK",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "SENSOR_RESET",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING",
+          "COMPONENT_REPLACED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "TEMP_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 3
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "CONTROL_ALERT"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "COOLING_ACTIVATED"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "LOAD_INCREASE"
+        ],
+        "real_count": 0,
+        "generated_count": 2
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "MAINTENANCE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 4
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "PRESSURE_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "ROUTINE_CHECK"
+        ],
+        "real_count": 1,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "SENSOR_RESET"
+        ],
+        "real_count": 0,
+        "generated_count": 1
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "TEMP_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 5
+      },
+      {
+        "events": [
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING",
+          "VIBRATION_WARNING"
+        ],
+        "real_count": 0,
+        "generated_count": 9
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "metric": "unique_2gram_ratio",
+      "real_20": 0.38333333333333336,
+      "generated_100": 0.16777777777777778,
+      "matched_generated_20_mean": 0.42251111111111117
+    },
+    {
+      "metric": "unique_3gram_ratio",
+      "real_20": 0.64375,
+      "generated_100": 0.48875,
+      "matched_generated_20_mean": 0.7012999999999999
+    },
+    {
+      "metric": "duplicate_sequence_rate",
+      "real_20": 0.0,
+      "generated_100": 0.010000000000000009,
+      "matched_generated_20_mean": 0.0023500000000000023
+    },
+    {
+      "metric": "adjacent_repeat_rate",
+      "real_20": 0.35555555555555557,
+      "generated_100": 0.3511111111111111,
+      "matched_generated_20_mean": 0.3511222222222223
+    },
+    {
+      "metric": "mean_longest_identical_run",
+      "real_20": 3.55,
+      "generated_100": 3.47,
+      "matched_generated_20_mean": 3.4689
+    },
+    {
+      "metric": "1gram_js_divergence_bits",
+      "real_20": 0.0,
+      "generated_100": 0.024206968485915147,
+      "matched_generated_20_mean": 0.03522952990605886
+    },
+    {
+      "metric": "2gram_js_divergence_bits",
+      "real_20": 0.0,
+      "generated_100": 0.22793369509932127,
+      "matched_generated_20_mean": 0.29856416124303087
+    },
+    {
+      "metric": "3gram_js_divergence_bits",
+      "real_20": 0.0,
+      "generated_100": 0.5195254105372183,
+      "matched_generated_20_mean": 0.5923273120057713
+    }
+  ],
+  "illustrative_examples": {
+    "locally_similar_ordering": {
+      "sequence_id": "TR00125",
+      "prefix_length": 157,
+      "sample_index_zero_based": 1,
+      "observed_context": [
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "MAINTENANCE_CHECK",
+        "COOLING_ACTIVATED",
+        "VIBRATION_WARNING",
+        "COMPONENT_REPLACED",
+        "LOAD_INCREASE",
+        "COOLING_FAULT",
+        "PRESSURE_WARNING",
+        "COOLING_ACTIVATED",
+        "MAINTENANCE_CHECK",
+        "LOAD_INCREASE",
+        "TEMP_WARNING",
+        "COOLING_ACTIVATED",
+        "VIBRATION_WARNING",
+        "MAINTENANCE_CHECK",
+        "COMPONENT_REPLACED",
+        "MAINTENANCE_CHECK",
+        "COMPONENT_REPLACED",
+        "TEMP_WARNING",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "EMERGENCY_STOP",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "EMERGENCY_STOP",
+        "MAINTENANCE_CHECK"
+      ],
+      "actual_future": [
+        "TEMP_WARNING",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "COMPONENT_REPLACED",
+        "RECOVERY"
+      ],
+      "generated_future": [
+        "TEMP_WARNING",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY"
+      ],
+      "bigram_multiset_jaccard": 1.0,
+      "marginal_js_divergence_bits": 0.0,
+      "real_longest_run": 7,
+      "generated_longest_run": 5
+    },
+    "excess_repetition": {
+      "sequence_id": "TR04374",
+      "prefix_length": 204,
+      "sample_index_zero_based": 3,
+      "observed_context": [
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "RECOVERY",
+        "COOLING_ACTIVATED",
+        "COOLING_ACTIVATED",
+        "VIBRATION_WARNING",
+        "RECOVERY",
+        "EMERGENCY_STOP",
+        "VIBRATION_WARNING",
+        "MAINTENANCE_CHECK",
+        "VIBRATION_WARNING",
+        "SENSOR_RESET",
+        "COOLING_FAULT",
+        "LOAD_DECREASE",
+        "EMERGENCY_STOP",
+        "MAINTENANCE_CHECK",
+        "MAINTENANCE_CHECK",
+        "ROUTINE_CHECK",
+        "ROUTINE_CHECK",
+        "MAINTENANCE_CHECK",
+        "COMPONENT_REPLACED",
+        "MAINTENANCE_CHECK",
+        "MAINTENANCE_CHECK",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "LOAD_INCREASE"
+      ],
+      "actual_future": [
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY"
+      ],
+      "generated_future": [
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY"
+      ],
+      "bigram_multiset_jaccard": 0.6363636363636364,
+      "marginal_js_divergence_bits": 0.051899160321315606,
+      "real_longest_run": 5,
+      "generated_longest_run": 10
+    },
+    "composition_mismatch_to_observed_future": {
+      "sequence_id": "TR01011",
+      "prefix_length": 141,
+      "sample_index_zero_based": 3,
+      "observed_context": [
+        "ROUTINE_CHECK",
+        "COMPONENT_REPLACED",
+        "COMPONENT_REPLACED",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "COMPONENT_REPLACED",
+        "LOAD_DECREASE",
+        "CONTROL_ALERT",
+        "COMPONENT_REPLACED",
+        "MAINTENANCE_CHECK",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "RECOVERY",
+        "SENSOR_RESET",
+        "LOAD_INCREASE",
+        "VIBRATION_WARNING",
+        "LOAD_DECREASE",
+        "SENSOR_RESET"
+      ],
+      "actual_future": [
+        "PRESSURE_WARNING",
+        "MAINTENANCE_CHECK",
+        "ROUTINE_CHECK",
+        "RECOVERY",
+        "COOLING_ACTIVATED",
+        "RECOVERY",
+        "ROUTINE_CHECK",
+        "RECOVERY",
+        "SENSOR_RESET",
+        "CONTROL_ALERT"
+      ],
+      "generated_future": [
+        "LOAD_INCREASE",
+        "VIBRATION_WARNING",
+        "VIBRATION_WARNING",
+        "VIBRATION_WARNING",
+        "VIBRATION_WARNING",
+        "MAINTENANCE_CHECK",
+        "MAINTENANCE_CHECK",
+        "EMERGENCY_STOP",
+        "TEMP_WARNING",
+        "EMERGENCY_STOP"
+      ],
+      "bigram_multiset_jaccard": 0.0,
+      "marginal_js_divergence_bits": 0.8622556248918266,
+      "real_longest_run": 1,
+      "generated_longest_run": 4
+    }
+  },
+  "example_selection": "Max bigram multiset Jaccard with corresponding real future among samples with >=3 event types; max excess longest run; max marginal JSD mismatch. Distinct prefixes, ties use saved order. Illustrative, not random; mismatch is not proof a future is impossible.",
+  "limitations": [
+    "Only 20 held-out prefixes, one real future each, and 10 generated steps; uncertainty in real distributions is substantial, especially sparse trigrams.",
+    "Prefixes are randomly selected eligible validation histories but cut at their last ten events, not random cutoffs; findings may reflect end-of-history behavior.",
+    "Five samples sharing one prefix are dependent; 100 generated futures are not 100 independent histories. Matched resampling does not increase the 20-prefix evidence base.",
+    "Marginals ignore order. Bigram/trigram JSD captures local joint frequencies and also depends on marginals; it does not isolate conditional ordering or establish long-range correctness.",
+    "Ten-step runs/duplicates offer limited evidence about longer-range structure; no long-horizon, sensor, time-gap or system-rule validation was performed.",
+    "Distinct-n and duplicates depend on sample size; compare matched-size results. One true future is not the full conditional distribution of plausible futures.",
+    "Low duplication does not establish absence of memorization. No training-sequence similarity or membership analysis was performed.",
+    "This analyzes existing GRU outputs only; it is not a CNN generation comparison or final test evaluation."
+  ],
+  "reproduce": "uv run --no-sync python generation_diagnostics.py (repository root; existing data/ files for shared validation checks). No PyTorch/model execution required.",
+  "ai_assistance": "OpenAI Codex assisted script, sanity checks, execution and interpretation. Member 3 must review and follow the course/LMS disclosure policy.",
+  "versions": {
+    "python": "3.12.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "input_sha256": {
+    "results/gru_result.json": "8b15f43604fb28ef8e96f88e7690c7222e192c128f0d902bb675a8e9889f9997",
+    "EventFlow_GRU.ipynb": "488929c7bbe23b4df612b16517f56de53e7b9a9e8d20c385108be28af640ae26",
+    "eventflow_data.py": "13cbb8c312d193514d1271898bb608380a057301718592b7b69a120042f2bb16",
+    "results/baseline_result.json": "90089627c83bfe6b54085de196fef61815b1107f37ffe7769b89ee1aa78b9673"
+  },
+  "script_sha256": "33c5bf1d9e7e037281c5ca4b348f806de27f894199e47b6728fe92492e75f1c2",
+  "retrained": false,
+  "new_sequences_generated": false,
+  "test_labels_accessed": false,
+  "interpretation_report": "EventFlow: saved GRU generation diagnostics\nuv run --no-sync python generation_diagnostics.py (repository root; existing data/ files for shared validation checks). No PyTorch/model execution required.\nVerified: 20 validation prefixes; 20 real and 100 generated futures; 10 events each; 14 allowed classes.\nJSD below is divergence in bits (squared scipy distance), not distance.\n\nMetric                                  Real (20)   Generated (100)  Matched gen (20), mean\nunique_2gram_ratio                       0.383333          0.167778                0.422511\nunique_3gram_ratio                       0.643750          0.488750                0.701300\nduplicate_sequence_rate                  0.000000          0.010000                0.002350\nadjacent_repeat_rate                     0.355556          0.351111                0.351122\nmean_longest_identical_run               3.550000          3.470000                3.468900\n1gram_js_divergence_bits                 0.000000          0.024207                0.035230\n2gram_js_divergence_bits                 0.000000          0.227934                0.298564\n3gram_js_divergence_bits                 0.000000          0.519525                0.592327\nJSD rows compare generated with the 20 real futures; real-vs-self is zero by definition.\nMatched results: 1000 fixed-seed selections of one existing sample per prefix.\nVariation across selections (5th\u201395th percentiles; NOT confidence intervals):\n  unique_2gram_ratio: 0.372222\u20130.472222\n  unique_3gram_ratio: 0.631250\u20130.775000\n  duplicate_sequence_rate: 0.000000\u20130.000000\n  1gram_js_divergence_bits: 0.021511\u20130.049968\n  2gram_js_divergence_bits: 0.257746\u20130.341491\n  3gram_js_divergence_bits: 0.539933\u20130.647622\nMatched draws containing any duplicate: 4.7%; a zero 95th percentile can coexist with a positive mean.\nMean within-prefix generated duplicate rate: 0.00%; real comparison unavailable (one future/prefix).\n\nLargest marginal differences (real -> generated):\n  VIBRATION_WARNING: 7.0% -> 11.2%\n  RECOVERY: 36.5% -> 32.7%\n  SENSOR_RESET: 5.0% -> 1.6%\n\nMeasured interpretation:\nThe event mixture is closer (marginal JSD 0.0242) than the local n-gram distributions (bigram 0.2279, trigram 0.5195).\nAt matched size, generated distinct-bigram/trigram means are 0.4225/0.7013, versus real 0.3833/0.6438. This does not suggest lower pooled local diversity in these saved samples; greater diversity is not automatically more realistic.\nAdjacent repetition is similar: real 35.6%, generated 35.1%. Individual repetitive failures still occur.\nThere are 1 duplicated complete-sequence group(s) among 100 samples. Within-prefix duplicate rate is 0.0%; these findings do not test memorization.\nThe local-ordering example has identical bigram counts but a different complete sequence, illustrating how local counts can miss longer-range arrangement.\nInterpretation: Marginal JSD measures event-mixture similarity, while bigram/trigram JSD adds local ordering information.\nHigher-order mismatches also reflect sparse real counts and marginal differences; no threshold here certifies realism.\nUse the matched distinct-n results for diversity: the raw 100-vs-20 ratios have different denominators and coverage.\nA repetitive future may be plausible when real sequences also repeat. A mismatch with one actual future is not necessarily an invalid alternative.\n\nIllustrative examples (selection rules and full observed contexts are saved in JSON):\n  locally_similar_ordering: TR00125, prefix length 157, saved sample index 1 (zero-based)\n    Last 5 observed: EMERGENCY_STOP -> COMPONENT_REPLACED -> RECOVERY -> EMERGENCY_STOP -> MAINTENANCE_CHECK\n    Real: TEMP_WARNING -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> COMPONENT_REPLACED -> RECOVERY\n    Generated: TEMP_WARNING -> RECOVERY -> RECOVERY -> RECOVERY -> COMPONENT_REPLACED -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY\n    Bigram overlap Jaccard=1.000; longest runs real/generated=7/5; marginal JSD=0.000\n  excess_repetition: TR04374, prefix length 204, saved sample index 3 (zero-based)\n    Last 5 observed: MAINTENANCE_CHECK -> RECOVERY -> RECOVERY -> RECOVERY -> LOAD_INCREASE\n    Real: RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> COMPONENT_REPLACED -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY\n    Generated: RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY -> RECOVERY\n    Bigram overlap Jaccard=0.636; longest runs real/generated=5/10; marginal JSD=0.052\n  composition_mismatch_to_observed_future: TR01011, prefix length 141, saved sample index 3 (zero-based)\n    Last 5 observed: SENSOR_RESET -> LOAD_INCREASE -> VIBRATION_WARNING -> LOAD_DECREASE -> SENSOR_RESET\n    Real: PRESSURE_WARNING -> MAINTENANCE_CHECK -> ROUTINE_CHECK -> RECOVERY -> COOLING_ACTIVATED -> RECOVERY -> ROUTINE_CHECK -> RECOVERY -> SENSOR_RESET -> CONTROL_ALERT\n    Generated: LOAD_INCREASE -> VIBRATION_WARNING -> VIBRATION_WARNING -> VIBRATION_WARNING -> VIBRATION_WARNING -> MAINTENANCE_CHECK -> MAINTENANCE_CHECK -> EMERGENCY_STOP -> TEMP_WARNING -> EMERGENCY_STOP\n    Bigram overlap Jaccard=0.000; longest runs real/generated=1/4; marginal JSD=0.862\n\nLimitations:\n- Only 20 held-out prefixes, one real future each, and 10 generated steps; uncertainty in real distributions is substantial, especially sparse trigrams.\n- Prefixes are randomly selected eligible validation histories but cut at their last ten events, not random cutoffs; findings may reflect end-of-history behavior.\n- Five samples sharing one prefix are dependent; 100 generated futures are not 100 independent histories. Matched resampling does not increase the 20-prefix evidence base.\n- Marginals ignore order. Bigram/trigram JSD captures local joint frequencies and also depends on marginals; it does not isolate conditional ordering or establish long-range correctness.\n- Ten-step runs/duplicates offer limited evidence about longer-range structure; no long-horizon, sensor, time-gap or system-rule validation was performed.\n- Distinct-n and duplicates depend on sample size; compare matched-size results. One true future is not the full conditional distribution of plausible futures.\n- Low duplication does not establish absence of memorization. No training-sequence similarity or membership analysis was performed.\n- This analyzes existing GRU outputs only; it is not a CNN generation comparison or final test evaluation.\n\nAI-use disclosure: OpenAI Codex assisted script, sanity checks, execution and interpretation. Member 3 must review and follow the course/LMS disclosure policy."
+}
