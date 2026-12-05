@@ -1,0 +1,63 @@
+{
+  "model": "causal_temporal_cnn",
+  "configuration": {
+    "context_length": 32,
+    "embedding_dim": 16,
+    "channels": 64,
+    "kernel_size": 3,
+    "dilations": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "epochs": 6,
+    "seed": 2210,
+    "num_workers": 0,
+    "optimizer": "Adam",
+    "loss": "cross_entropy",
+    "input": "event_identity_only"
+  },
+  "class_order": [
+    "COMPONENT_REPLACED",
+    "CONTROL_ALERT",
+    "COOLING_ACTIVATED",
+    "COOLING_FAULT",
+    "EMERGENCY_STOP",
+    "LOAD_DECREASE",
+    "LOAD_INCREASE",
+    "MAINTENANCE_CHECK",
+    "PRESSURE_WARNING",
+    "RECOVERY",
+    "ROUTINE_CHECK",
+    "SENSOR_RESET",
+    "TEMP_WARNING",
+    "VIBRATION_WARNING"
+  ],
+  "data_sha256": {
+    "eventflow_train.csv": "680982620368ec4bdac512e7169dc27bb4441a748a947add6046ce7de680b4ef",
+    "eventflow_test.csv": "5f27658692929f866c28c1aa7c127ac20283bde329cc903f0a71789ff732047a"
+  },
+  "training_histories": 6500,
+  "training_examples": 1197463,
+  "test_histories": 900,
+  "selection_basis": "Lowest recorded validation Log Loss, followed by the independently verified checkpoint",
+  "validation_scores_for_selection": {
+    "baseline": 1.7907218431200782,
+    "baseline_with_counts": 1.6726053340956326,
+    "gru": 1.5549330328158266,
+    "cnn": 1.5464488880922003
+  },
+  "training_rule": "Fresh random initialization, all training histories, exactly six epochs, final-epoch weights",
+  "early_stopping": false,
+  "test_driven_tuning": false,
+  "execution_policy": "Use Apple MPS when available, otherwise CPU. CPU threads fixed at four. Record actual device.",
+  "cnn_notebook_sha256": "30af39ad5f33c85ce9ea8acef76ef5a089bdd62388805fd8e070674af49c06d7",
+  "cnn_record_sha256": "42186bb3533a0bba8210898d64d6b26db77abadc58dc100c5ba58a329c2a558b",
+  "independent_review_sha256": "eccfbdf18e2757165907168ea4fc74e59effae4e54d12a5b852d11c451ac9b64",
+  "uv_lock_sha256": "2fef7ac720103ef0b62f57d7ceef81cad38ea9f0d2f1a08c4a667e8785217d30",
+  "frozen_at_utc": "2026-12-05T07:48:45.538937+00:00"
+}
