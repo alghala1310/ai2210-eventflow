@@ -355,7 +355,7 @@ boundaries. The 1,000 seeded matched draws select existing samples only; their
 percentile ranges are not confidence intervals. There are only 20 prefixes and
 10 future steps, and low duplication does not establish absence of memorization.
 
-### Comparison and disclosure cautions
+### Comparison cautions
 
 The current baseline scores 1.7907218431, the recent-10-count model 1.6726053341,
 and Maha's selected GRU 1.5549330328. The selected CNN's 1.5464488881 is lower on the
@@ -363,10 +363,9 @@ same validation rows, but the CNN has six training epochs versus two for the GRU
 and the classical models use additional sensor/categorical features. Do not
 attribute these differences solely to architecture or present them as test results.
 
-OpenAI Codex assisted Member 3's code, checks, execution, explanations and cleanup.
-All experiment scores are measured; no pretrained weights or external training
-data were used. Verify the LMS AI-use rules, required disclosure wording/location,
-and any prompt-log requirements before submission. Each member must understand
-and defend their contribution. Keep datasets, environments, caches, `.DS_Store`
-and local reproduction outputs out of the commit; include the accepted small
-checkpoint files, records and executed notebook.
+## AI use
+Our team used OpenAI ChatGPT and Codex to clarify project requirements,
+understand model differences, assist with coding and debugging, and help
+check and explain experimental results. This assistance supported work
+on `EventFlow_GRU.ipynb`, `EventFlow_CNN.ipynb`, and
+`generation_diagnostics.py`.
